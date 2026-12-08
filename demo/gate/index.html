@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo gate · Gate Call</title>
+<meta name="theme-color" content="#0f2420">
+<link rel="icon" href="../../app/icon.png">
+<style>
+  :root { --bg:#0f2420; --card:#16332d; --ink:#f1f6f2; --mut:#9db3ab; --gold:#f4b942; --good:#3ddc97; --bad:#ff8a7a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 480px; margin: 0 auto; padding: 22px 20px 44px; text-align:center; }
+  .tag { display:inline-block; background:var(--gold); color:#2a1d05; font-weight:800; font-size:12px; letter-spacing:.1em; border-radius:999px; padding:6px 12px; }
+  .house { margin:22px auto 0; width:86px; height:86px; border-radius:50%; background:var(--card); display:flex; align-items:center; justify-content:center; }
+  h1 { font-size:26px; margin:16px 0 4px; }
+  .mut { color:var(--mut); font-size:16px; line-height:1.5; margin:0; }
+  .call { margin:28px auto 0; width:150px; height:150px; border-radius:50%; border:0; background:var(--good); color:#06281b; font-weight:800; font-size:18px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; cursor:pointer; box-shadow:0 0 0 10px rgba(61,220,151,.15); }
+  .call[disabled] { opacity:.6; }
+  .card { background:var(--card); border-radius:18px; padding:18px; margin-top:24px; text-align:left; }
+  label { display:block; font-weight:700; margin-bottom:8px; }
+  input { width:100%; padding:15px; border-radius:12px; border:2px solid #2c4f47; background:#0f2420; color:var(--ink); font-size:18px; }
+  input:focus { outline:none; border-color:var(--gold); }
+  .err { color:var(--bad); font-size:15px; margin-top:8px; min-height:1em; }
+  .msg { font-size:17px; line-height:1.5; margin-top:20px; min-height:1.5em; }
+  .btn { display:flex; align-items:center; justify-content:center; width:100%; padding:16px; border-radius:16px; background:var(--gold); color:#2a1d05; font-weight:800; font-size:18px; text-decoration:none; margin-top:14px; border:0; }
+  .btn.ghost { background:transparent; color:var(--gold); border:2px solid var(--gold); }
+  .hidden { display:none; }
+  .note { color:var(--mut); font-size:13px; margin-top:26px; line-height:1.5; }
+  .note a { color:var(--gold); }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">DEMO GATE</span>
+  <div class="house" aria-hidden="true">
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#f4b942" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+  </div>
+  <h1>12 Example Street</h1>
+  <p class="mut">This is what your visitors see when they scan the sign on your gate.</p>
+
+  <section id="who" class="card hidden">
+    <label for="phone">Which number did you register for the demo?</label>
+    <input id="phone" type="tel" inputmode="tel" placeholder="082 123 4567">
+    <div id="err" class="err" role="alert"></div>
+  </section>
+
+  <button id="call" class="call" type="button">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+    Call the house
+  </button>
+  <div id="msg" class="msg" role="status"></div>
+
+  <section id="after" class="hidden">
+    <p class="mut" style="margin-top:18px">That's Gate Call. Your visitors scan, your phone rings, wherever you are, and they never see your number.</p>
+    <a class="btn" href="../../start/">Get Gate Call for my home</a>
+  </section>
+  <a id="reg" class="btn ghost hidden" href="../">Register my number first</a>
+
+  <p class="note">A real Gate Call sign rings in the Gate Call app or as a normal call, and visitors can also talk on video. <a href="../../start/">Learn more</a></p>
+</main>
+<script src="../demo.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  const mine = GCDemo.load();
+  if (!mine) $('who').classList.remove('hidden');   // someone else's phone (e.g. an agent's): ask which number to ring
+
+  $('call').addEventListener('click', async () => {
+    $('err').textContent = '';
+    let who;
+    if (mine) who = { token: mine.token };
+    else {
+      const d = $('phone').value.replace(/\D/g, '');
+      if (!/^0[6-8]\d{8}$/.test(d) && !/^27[6-8]\d{8}$/.test(d)) { $('err').textContent = 'Enter the cellphone number you registered, like 082 123 4567.'; $('phone').focus(); return; }
+      who = { phone: d };
+    }
+    $('call').disabled = true; $('msg').textContent = 'Calling the house…';
+    const text = await GCDemo.ring(who);
+    $('msg').textContent = text;
+    $('call').disabled = false;
+    if (/couldn't find/.test(text)) $('reg').classList.remove('hidden');
+    else $('after').classList.remove('hidden');
+  });
+</script>
+</body>
+</html>
