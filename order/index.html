@@ -29,7 +29,8 @@
   .designs { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px; }
   .designs button { flex:0 0 78%; scroll-snap-align:start; }
   .designs img, .sign { width:100%; border-radius:12px; background:#0b1a17; display:block; aspect-ratio:3/2; object-fit:contain; }
-  button.btn { font:inherit; font-weight:800; font-size:18px; border:0; border-radius:14px; padding:16px; cursor:pointer; background:var(--gold); color:var(--goldink); width:100%; }
+  a.btn { display:block; text-align:center; text-decoration:none; box-sizing:border-box; margin-top:8px; }
+  button.btn, a.btn { font:inherit; font-weight:800; font-size:18px; border:0; border-radius:14px; padding:16px; cursor:pointer; background:var(--gold); color:var(--goldink); width:100%; }
   button.ghost { font:inherit; background:transparent; color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:14px; font-weight:700; font-size:16px; width:100%; cursor:pointer; }
   button[disabled] { opacity:.55; cursor:default; }
   label { display:flex; flex-direction:column; gap:6px; color:var(--mut); font-size:14px; }
@@ -95,6 +96,14 @@ function monthly() { return (info.monthly[o.kind] || 0) * (KINDS[o.kind].perUnit
 function gates() { return Math.min(10, Math.max(1, parseInt(o.gates, 10) || 1)); }
 function signPrice() { return (info[o.kind] || 0) * (KINDS[o.kind].perUnit ? units() : 1) + (o.install ? (info.install || 0) : 0); }   // extra gate signs are free
 function img(kind, i) { return 'img/' + kind + '-' + (i + 1) + '.webp'; }
+/** "Open the Gate Call app" button for pages reached from the app (after paying). Android Chrome uses an intent link
+ *  (falls back to the Play/download page if the app is missing); other browsers use the plain gatecall:// link. */
+function appButton(label) {
+  var android = /Android/i.test(navigator.userAgent);
+  var href = android ? 'intent://billing#Intent;scheme=gatecall;package=co.za.gatecall.app;S.browser_fallback_url=' + encodeURIComponent('https://gatecall.camedia.online/app/') + ';end' : 'gatecall://billing';
+  return '<a class="btn applink" href="' + href + '">' + (label || 'Open the Gate Call app') + '</a>' +
+    '<p class="small" style="text-align:center;opacity:.75">If the button does nothing, close this page and open Gate Call from your home screen.</p>';
+}
 function show(html, step) {
   $('app').innerHTML = '<div class="top"><div class="brand">Gate Call</div>' + (step ? '<div class="steps">Step ' + step + ' of 3</div>' : '') + '</div>' + html;
   window.scrollTo(0, 0);
@@ -205,7 +214,7 @@ function returned(ref, cancelled) {
   var last = {}; try { last = JSON.parse(localStorage.getItem('gc_last_order') || '{}'); } catch (e) {}
   var isApp = Q.get('app') === '1';
   if (cancelled) {
-    show('<h1>Payment not finished</h1><p>Your order is saved, but it is not paid yet.</p><p class="err" id="err" hidden></p><button class="btn" id="retry">Pay now</button>' + (isApp ? '<p>Or go back to the Gate Call app and tap Pay now under My orders.</p>' : ''));
+    show('<h1>Payment not finished</h1><p>Your order is saved, but it is not paid yet.</p><p class="err" id="err" hidden></p><button class="btn" id="retry">Pay now</button>' + (isApp ? '<p>Or go back to the Gate Call app and tap Pay now under My orders.</p>' + appButton('Back to the Gate Call app') : ''));
     $('retry').onclick = function () { pay('start', ref).then(function (p) { if (p.url) location.href = p.url; else { $('err').textContent = p.error || 'Payment could not start.'; $('err').hidden = false; } }); };
     return;
   }
@@ -213,7 +222,7 @@ function returned(ref, cancelled) {
   var tries = 0;
   (function check() {
     pay('status', ref).then(function (s) {
-      if (s.status === 'paid') return isApp ? show('<h1>Payment received</h1><p class="ok">Thank you. Your gate sign order is paid.</p><p>Go back to the Gate Call app to follow your order.</p>') : done(last.ref === ref ? last.order : null, true);
+      if (s.status === 'paid') return isApp ? show('<h1>Payment received</h1><p class="ok">Thank you. Your gate sign order is paid.</p><p>Follow your order in the app.</p>' + appButton()) : done(last.ref === ref ? last.order : null, true);
       if (++tries < 8) return setTimeout(check, 2500);
       show('<h1>Thank you</h1><p>We have not received the payment confirmation yet. If you paid, it will show soon and we will contact you about your order.</p>');
     }).catch(function () { if (++tries < 8) setTimeout(check, 2500); });
@@ -221,7 +230,7 @@ function returned(ref, cancelled) {
 }
 
 rpc('order_info').then(function (r) { if (r && r.monthly) info = r; }).catch(function () {}).then(function () {
-  if (Q.get('sub')) show(Q.get('sub') === 'ok' ? '<h1>Card payments set up</h1><p class="ok">Thank you. Your Gate Call subscription is paid by card from now on.</p><p>Go back to the Gate Call app. It can take a minute to show there.</p>' : '<h1>Card not set up</h1><p>Nothing was charged. Go back to the Gate Call app to try again.</p>');
+  if (Q.get('sub')) show(Q.get('sub') === 'ok' ? '<h1>Card payments set up</h1><p class="ok">Thank you. Your Gate Call subscription is paid by card from now on.</p><p>It can take a minute to show in the app.</p>' + appButton() : '<h1>Card not set up</h1><p>Nothing was charged. Go back to the Gate Call app to try again.</p>' + appButton('Back to the Gate Call app'));
   else if (Q.get('paid')) returned(Q.get('paid'), false);
   else if (Q.get('cancelled')) returned(Q.get('cancelled'), true);
   else start();
