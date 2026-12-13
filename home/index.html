@@ -202,9 +202,8 @@ async function refreshPush() { try { if (!canPush || Notification.permission !==
 
 /* ---------------- link a gate sign ---------------- */
 function linkSign() {
-  el('<h1>Link your gate sign</h1><p>The sign number and activation code are on the card that came with your gate sign.</p>' +
+  el('<h1>Link your gate sign</h1><p>Type the sign number printed on your gate sign (like GC100020). It links to this phone, and we SMS you to confirm.</p>' +
     '<div class="card"><label>Sign number<input id="pl" placeholder="GC100020" autocapitalize="characters" value="' + esc(pendingPlate || '') + '"></label>' +
-    '<label>Activation code<input id="ac" placeholder="ABC-123" autocapitalize="characters"></label>' +
     '<label>Name for this gate<input id="nm" placeholder="Front gate" value="Front gate"></label>' +
     '<p class="err" id="e" hidden></p><button id="go">Link this sign</button><button class="ghost" id="cn">Not now</button></div>' +
     '<p class="small">Tip: scan the QR code on your gate sign with your camera, then tap "Own this sign? Set it up" at the bottom of that page.</p>');
@@ -212,9 +211,9 @@ function linkSign() {
   $('go').onclick = async function () {
     var e = $('e'); e.hidden = true; this.disabled = true;
     try {
-      var r = await rpc('link_plate', { p_plate: $('pl').value.trim().toUpperCase(), p_code: $('ac').value.trim(), p_name: $('nm').value.trim() || 'Front gate', p_house: '' });
-      if (String(r).indexOf('ok:') === 0) { pendingPlate = null; try { localStorage.removeItem('gc-plate'); } catch (x) {} A = await rpc('my_account'); location.hash = '#home'; route(); return; }
-      e.textContent = r === 'taken' ? 'This sign is already linked to another account. Call 087 551 1739.' : 'The sign number or activation code is not right. Check the card and try again.';
+      var r = await rpc('link_plate', { p_plate: $('pl').value.trim().toUpperCase(), p_code: null, p_name: $('nm').value.trim() || 'Front gate', p_house: '' });
+      if (String(r).indexOf('ok:') === 0) { setTimeout(function () { fn('admin', { action: 'link-sms' }).catch(function () {}); }, 3000); pendingPlate = null; try { localStorage.removeItem('gc-plate'); } catch (x) {} A = await rpc('my_account'); location.hash = '#home'; route(); return; }
+      e.textContent = r === 'taken' ? 'This sign is already linked to another account. Call 087 551 1739.' : r === 'retired' ? 'This sign has been switched off. Ask Gate Call for another one.' : r === 'limit' ? 'Too many signs linked today. Chat to Gate Call.' : 'We could not find that sign number. Check the number printed on your gate sign.';
     } catch (x) { e.textContent = 'No internet connection. Try again.'; }
     e.hidden = false; this.disabled = false;
   };
