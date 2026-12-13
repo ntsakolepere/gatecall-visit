@@ -93,7 +93,7 @@ function units() { return o.kind === 'complex' ? Math.max(1, +o.units || 1) : o.
 function companyList() { return o.companies.split('\n').map(function (s) { return s.trim(); }).filter(Boolean); }
 function monthly() { return (info.monthly[o.kind] || 0) * (KINDS[o.kind].perUnit ? units() : 1); }
 function gates() { return Math.min(10, Math.max(1, parseInt(o.gates, 10) || 1)); }
-function signPrice() { return ((info[o.kind] || 0) * (KINDS[o.kind].perUnit ? units() : 1) + (o.install ? (info.install || 0) : 0)) * gates(); }
+function signPrice() { return (info[o.kind] || 0) * (KINDS[o.kind].perUnit ? units() : 1) + (o.install ? (info.install || 0) : 0); }   // extra gate signs are free
 function img(kind, i) { return 'img/' + kind + '-' + (i + 1) + '.webp'; }
 function show(html, step) {
   $('app').innerHTML = '<div class="top"><div class="brand">Gate Call</div>' + (step ? '<div class="steps">Step ' + step + ' of 3</div>' : '') + '</div>' + html;
@@ -139,7 +139,7 @@ function details() {
     '<label>Your name<input id="who" value="' + esc(o.who) + '" maxlength="80" autocomplete="name" placeholder="Thandi Nkosi"></label>' +
     '<label>Cellphone number<input id="phone" type="tel" value="' + esc(o.phone) + '" maxlength="15" autocomplete="tel" inputmode="tel" placeholder="082 123 4567"></label>' +
     '<label>Email (for your invoice, optional)<input id="email" type="email" value="' + esc(o.email) + '" maxlength="120" autocomplete="email" placeholder="thandi@email.com"></label>' +
-    '<label>How many gates does the property have?<select id="gates">' + [1,2,3,4].map(function (n) { return '<option value="' + n + '"' + (gates() === n ? ' selected' : '') + '>' + n + (n === 1 ? ' gate' : ' gates') + (n === 2 ? ' (e.g. driveway and pedestrian gate)' : '') + '</option>'; }).join('') + '</select></label><p class="small">We make one sign for each gate.</p>' +
+    '<label>How many gates does the property have?<select id="gates">' + [1,2,3,4].map(function (n) { return '<option value="' + n + '"' + (gates() === n ? ' selected' : '') + '>' + n + (n === 1 ? ' gate' : ' gates') + (n === 2 ? ' (e.g. driveway and pedestrian gate)' : '') + '</option>'; }).join('') + '</select></label><p class="small">We make one sign for each gate. Extra gate signs are free.</p>' +
     '<label>Delivery<select id="install"><option value="1">We install it at your gate</option><option value="0"' + (o.install ? '' : ' selected') + '>Deliver it, I will fix it myself</option></select></label>' +
     '<p class="err" id="err" hidden></p><button class="btn" id="next">Review my order</button><button class="ghost" id="back">Back</button>', 2);
   function read() {
@@ -167,11 +167,11 @@ function review() {
     '<div class="card"><img class="sign" src="' + img(o.kind, o.design) + '" alt="Your design"><p class="small">Style example. Your sign carries your own details. We send you a picture to approve before we make it.</p></div>' +
     '<div class="card"><div class="row"><b>' + esc(o.name) + '</b><span>' + x.title + '</span></div>' +
       '<p>' + esc(o.address) + (o.suburb ? ', ' + esc(o.suburb) : '') + '</p>' +
-      '<p><b>' + gates() + (gates() === 1 ? ' gate sign' : ' gate signs (one per gate)') + '</b></p>' +
+      '<p><b>' + gates() + (gates() === 1 ? ' gate sign' : ' gate signs (one per gate, extra signs free)') + '</b></p>' +
       (o.kind === 'complex' ? '<p>' + units() + ' units</p>' : '') + (o.kind === 'officepark' ? '<p>' + esc(companyList().join(', ')) + '</p>' : '') +
       (o.message ? '<p>“' + esc(o.message) + '”</p>' : '') +
       '<p>' + (o.install ? 'We install it at your gate' : 'Delivered to you') + ' · ' + esc(o.who || '') + ' ' + esc(o.phone) + '</p></div>' +
-    '<div class="card">' + (sp > 0 ? '<div class="row"><span>Gate sign' + (gates() > 1 ? 's × ' + gates() : '') + (o.install && info.install ? ' and installation' : '') + '</span><b>' + R(sp) + ' once-off</b></div>' : '') +
+    '<div class="card">' + (sp > 0 ? '<div class="row"><span>Gate sign' + (gates() > 1 ? ' (+' + (gates() - 1) + ' extra free)' : '') + (o.install && info.install ? ' and installation' : '') + '</span><b>' + R(sp) + ' once-off</b></div>' : '') +
       '<div class="row"><span>Gate Call service</span><b>' + R(monthly()) + ' per month</b></div>' +
       (info.trialDays ? '<p class="small">The first ' + info.trialDays + ' days of the service are free. Your monthly subscription starts in the Gate Call app after that. Cancel any time.</p>' : '') + '</div>' +
     '<p class="err" id="err" hidden></p><button class="btn" id="go">' + 'Place my order' + '</button><button class="ghost" id="back">Change details</button>' +
