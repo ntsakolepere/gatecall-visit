@@ -109,8 +109,48 @@ function show(html, step) {
   window.scrollTo(0, 0);
 }
 
-/* ---------- 1. What it is + choose the kind ---------- */
+/* ---------- Main page: what it is, who it's for, and a "call me" form (we phone them to book a visit) ---------- */
+function callerId() {
+  try { var k = localStorage.getItem('gc_caller'); if (!k) { k = (crypto.randomUUID ? crypto.randomUUID() : (Math.random().toString(36).slice(2) + Date.now().toString(36))); localStorage.setItem('gc_caller', k); } return k; }
+  catch (e) { return 'web' + Math.random().toString(36).slice(2) + Date.now().toString(36); }
+}
 function start() {
+  show('<h1>Never miss a visitor at your gate</h1>' +
+    '<div class="card"><b>What it does</b>' +
+      '<p>A weatherproof sign on your gate with a QR code. A visitor scans it, taps call, and your phone rings in the Gate Call app, wherever you are. ' +
+      'Talk to them, or they leave a message. They never see your number. No wiring, no electricity, works in load shedding.</p></div>' +
+    '<div class="card"><b>What it is for</b><ul>' +
+      '<li>Homes, businesses and schools</li><li>Complexes, townhouses, flats and office parks (a code for every unit or company)</li></ul>' +
+      '<span class="price">From ' + R(info.monthly.home || 49) + ' a month' + (info.trialDays ? ', first ' + info.trialDays + ' days free' : '') + '</span></div>' +
+    '<form class="card" id="lead" novalidate><b>Order: we call you back</b><p class="small">Leave your details and we will call you to arrange a visit.</p>' +
+      '<label>Your name<input id="lname" maxlength="80" autocomplete="name" placeholder="Thandi Nkosi"></label>' +
+      '<label>Cellphone number<input id="lphone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="082 123 4567"></label>' +
+      '<label>Suburb<input id="lsuburb" maxlength="80" autocomplete="address-level2" placeholder="Lenasia South"></label>' +
+      '<label>It is for<select id="lkind"><option value="home">My home</option><option value="business">A business</option><option value="complex">A complex, townhouses or flats</option><option value="officepark">An office park</option><option value="school">A school or crèche</option></select></label>' +
+      '<label>Email (optional)<input id="lemail" type="email" inputmode="email" maxlength="120" autocomplete="email"></label>' +
+      '<label>Best time to call (optional)<input id="lnote" maxlength="120" placeholder="Weekdays after 5pm"></label>' +
+      '<p class="err" id="lerr" hidden></p><button class="btn" type="submit" id="lsend">Call me to order</button></form>' +
+    '<p class="small" style="text-align:center">Or call us: <a href="tel:0875511739" style="color:var(--gold)">087 551 1739</a></p>');
+  var f = $('lead');
+  f.onsubmit = function (e) {
+    e.preventDefault();
+    var err = $('lerr'), name = $('lname').value.trim(), phone = $('lphone').value.replace(/\D/g, ''), email = $('lemail').value.trim();
+    if (!name || !(phone.length === 10 && phone[0] === '0' || phone.length === 11 && phone.slice(0, 2) === '27')) { err.textContent = 'Please type your name and a 10-digit cellphone number.'; err.hidden = false; return; }
+    if (email && !/^\S+@\S+\.\S+$/.test(email)) { err.textContent = 'Check the email address.'; err.hidden = false; return; }
+    $('lsend').disabled = true; $('lsend').textContent = 'Sending…'; err.hidden = true;
+    fetch(SUPABASE_URL + '/functions/v1/visit', { method:'POST', headers:{ 'Content-Type':'application/json', apikey:SUPABASE_KEY },
+      body:JSON.stringify({ action:'lead', from:'order', callerId:callerId(), name:name, phone:phone, email:email, suburb:$('lsuburb').value.trim(), kind:$('lkind').value, note:$('lnote').value.trim() }) })
+    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      if (!r || !r.ok) throw new Error(r && r.error === 'busy' ? 'We are very busy right now. Please try again in a few minutes.' : 'Something went wrong. Please try again, or call 087 551 1739.');
+      f.outerHTML = '<div class="card"><b class="ok">Thank you, ' + esc(name.split(' ')[0]) + '!</b><p>We will call you on ' + esc(phone) + ' soon to arrange a visit.</p></div>';
+    })
+    .catch(function (x) { err.textContent = x.message === 'Failed to fetch' ? 'No connection. Check your internet and try again.' : x.message; err.hidden = false; $('lsend').disabled = false; $('lsend').textContent = 'Call me to order'; });
+  };
+}
+
+/* ---------- Full online order (old flow, still reachable with ?shop=1) ---------- */
+function shop() {
   show('<h1>Never miss a visitor at your gate</h1><p>A gate sign with a QR code. Visitors scan it and your phone rings through the Gate Call app, wherever you are. They never see your number.</p>' +
     '<div class="how"><div><b>1</b>Visitor scans your gate sign</div><div><b>2</b>Your phone rings in the Gate Call app</div><div><b>3</b>Talk, or they leave a message</div></div>' +
     '<h2>What is it for?</h2>' +
@@ -233,6 +273,7 @@ rpc('order_info').then(function (r) { if (r && r.monthly) info = r; }).catch(fun
   if (Q.get('sub')) show(Q.get('sub') === 'ok' ? '<h1>Card payments set up</h1><p class="ok">Thank you. Your Gate Call subscription is paid by card from now on.</p><p>It can take a minute to show in the app.</p>' + appButton() : '<h1>Card not set up</h1><p>Nothing was charged. Go back to the Gate Call app to try again.</p>' + appButton('Back to the Gate Call app'));
   else if (Q.get('paid')) returned(Q.get('paid'), false);
   else if (Q.get('cancelled')) returned(Q.get('cancelled'), true);
+  else if (Q.get('shop')) shop();
   else start();
 });
 }
