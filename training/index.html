@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://jcksphuqrrwitmmmgzov.supabase.co" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2420">
+<title>Gate Call training</title>
+<meta name="description" content="Gate Call sales training: what Gate Call is, how it works, how to sell it and how to set it up.">
+<style>
+  :root { --bg:#0f2420; --card:#173630; --card2:#1d4038; --line:#24493f; --ink:#eef3ee; --mut:#9bb0a8; --gold:#e7b96a; --goldink:#1b1405; --red:#e5645b; --green:#5cc08a; }
+  * { box-sizing:border-box; min-width:0; }
+  html, body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:calc(16px + env(safe-area-inset-top)) 20px 40px; display:flex; flex-direction:column; gap:16px; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .brand { color:var(--gold); font-weight:800; font-size:20px; }
+  .who { color:var(--mut); font-size:13px; text-align:right; }
+  h1 { font-size:28px; line-height:1.15; margin:4px 0 0; }
+  h2 { font-size:20px; margin:4px 0 0; }
+  h3 { font-size:17px; margin:0; color:var(--gold); }
+  p, li { color:var(--mut); line-height:1.55; margin:0; font-size:16px; }
+  ul, ol { margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; }
+  b, strong { color:var(--ink); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .card.mod { flex-direction:row; gap:14px; align-items:center; cursor:pointer; text-align:left; font:inherit; color:inherit; width:100%; }
+  .mod[disabled] { opacity:.5; cursor:default; }
+  .mnum { flex:0 0 48px; height:48px; border-radius:14px; background:var(--card2); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px; color:var(--gold); }
+  .mod.done .mnum { background:var(--green); color:#0c2a1c; border-color:var(--green); }
+  .mod .t { flex:1; }
+  .mod .t b { display:block; font-size:17px; }
+  .mod .t span { color:var(--mut); font-size:14px; }
+  .bar { height:10px; background:var(--card2); border-radius:6px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--gold); border-radius:6px; transition:width .4s; }
+  .btn { font:inherit; font-weight:800; font-size:17px; border:0; border-radius:14px; padding:15px; cursor:pointer; background:var(--gold); color:var(--goldink); width:100%; }
+  .ghost { font:inherit; background:transparent; color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:13px; font-weight:700; font-size:16px; width:100%; cursor:pointer; }
+  button[disabled] { opacity:.55; cursor:default; }
+  label { display:flex; flex-direction:column; gap:6px; color:var(--mut); font-size:14px; }
+  input { font:inherit; font-size:16px; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:13px; width:100%; }
+  input:focus, button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+  video { width:100%; max-width:380px; margin:0 auto; border-radius:14px; background:#000; display:block; aspect-ratio:9/16; }
+  .vidwait { border-radius:14px; background:var(--card2); border:1px dashed var(--line); padding:22px; color:var(--mut); text-align:center; }
+  .tip { background:rgba(231,185,106,.12); border:1px solid rgba(231,185,106,.4); border-radius:12px; padding:12px; }
+  .tip p { color:var(--ink); }
+  .q { display:flex; flex-direction:column; gap:8px; }
+  .q > b { font-size:16px; line-height:1.4; }
+  .opt { font:inherit; text-align:left; background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:12px; cursor:pointer; line-height:1.4; }
+  .opt.sel { border-color:var(--gold); box-shadow:0 0 0 1px var(--gold) inset; }
+  .opt.right { border-color:var(--green); background:rgba(92,192,138,.15); }
+  .opt.wrong { border-color:var(--red); background:rgba(229,100,91,.12); }
+  .why { font-size:14px; }
+  .err { color:var(--red); font-size:14px; }
+  .ok { color:var(--green); font-weight:800; }
+  .score { font-size:44px; font-weight:800; text-align:center; }
+  .back { font:inherit; background:none; border:0; color:var(--gold); font-weight:700; cursor:pointer; padding:0; text-align:left; font-size:15px; }
+  .cert { border:2px solid var(--gold); text-align:center; align-items:center; padding:26px 18px; }
+  .cert h2 { color:var(--gold); }
+  .small { font-size:13px; color:var(--mut); }
+  table { border-collapse:collapse; width:100%; font-size:14.5px; }
+  td, th { border-bottom:1px solid var(--line); padding:8px 4px; text-align:left; color:var(--mut); }
+  th { color:var(--ink); }
+  footer { max-width:720px; margin:0 auto; padding:0 20px calc(20px + env(safe-area-inset-bottom)); color:var(--mut); font-size:12px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"><p>Loading…</p></main>
+<footer>Gate Call training · Redbear Group (Pty) Ltd · Questions? Call 087 551 1739</footer>
+<script>
+{
+var SUPABASE_URL = 'https://jcksphuqrrwitmmmgzov.supabase.co';
+var SUPABASE_KEY = 'sb_publishable_KdYI50_eGRfM2AUhcA5CfA_bBrOB_B7';   // public key: safe to show
+var PASS = 0.8;
+var $ = function (id) { return document.getElementById(id); };
+var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); };
+var app = $('app');
+
+/* ---------------------------------------------------------------- the course */
+var MODULES = [
+{ n:1, title:'What is Gate Call?', sub:'The product, the problem it solves and who it is for',
+  video:'/video/gatecall.mp4?v=11',
+  lesson:
+  '<div class="card"><h3>In one sentence</h3><p><b>Gate Call turns any visitor\'s phone into an intercom for your gate.</b> A weatherproof sign with a QR code goes on the gate. A visitor scans it (or taps their phone on it), and the homeowner\'s phone rings, wherever they are.</p></div>' +
+  '<div class="card"><h3>The problem</h3><ul><li>Visitors arrive and cannot reach anyone: no bell, a broken intercom, or nobody home.</li><li>Couriers leave, deliveries are missed, guests wait outside.</li><li>Intercoms are expensive, need wiring and electricity, stop in load shedding and break.</li><li>People do not want to give strangers their cellphone number.</li></ul></div>' +
+  '<div class="card"><h3>The solution</h3><ul><li><b>A sign on the gate</b> with a QR code. Some signs also have a hidden NFC tag, so visitors can just tap their phone on it.</li><li><b>No wiring, no electricity, no batteries.</b> It works in load shedding and there is nothing to break or steal.</li><li><b>The homeowner answers on their phone</b> in the Gate Call app: at home, at work or on holiday.</li><li><b>Video or voice call.</b> The visitor chooses. The homeowner sees and talks to them.</li><li><b>Their number stays private.</b> The visitor never sees it.</li><li><b>Missed a visitor?</b> The visitor can leave a message, and the homeowner gets an alert.</li></ul></div>' +
+  '<div class="card"><h3>Who it is for</h3><ul><li><b>Homes</b>: families, people who work during the day, elderly people.</li><li><b>Businesses</b>: deliveries and clients after hours.</li><li><b>Complexes, townhouses and flats</b>: a code per unit.</li><li><b>Office parks</b>: a code per company.</li><li><b>Schools</b>: parents, deliveries and visitors at the gate.</li></ul></div>' +
+  '<div class="card"><h3>Prices (monthly, after a 7-day free trial)</h3><table><tr><th>Type</th><th>Price</th></tr><tr><td>Home</td><td>R49 a month (or R490 a year)</td></tr><tr><td>Business</td><td>R99 a month</td></tr><tr><td>Complex, townhouses, flats</td><td>R49 per unit a month</td></tr><tr><td>Office park</td><td>R67 per company a month</td></tr><tr><td>School</td><td>R99 per gate a month</td></tr></table><p class="small">Yearly plans: pay for 10 months, get 12. Payment is by card in the app.</p></div>' +
+  '<div class="tip"><p><b>Remember:</b> Gate Call is not a camera system and not an alarm. It is the easiest way for a visitor to reach the people inside.</p></div>',
+  quiz:[
+    { q:'What does a visitor do to call the house?', o:['Presses a button wired to the house','Scans the QR code on the sign, or taps their phone on it','Phones the homeowner\'s cellphone number','Sends an email'], a:1, why:'The visitor scans the QR code with their phone camera (or taps on the NFC spot on signs that have one).' },
+    { q:'Where does the homeowner answer the visitor?', o:['Only on a screen inside the house','On their phone, in the Gate Call app, wherever they are','At the gate','On a landline'], a:1, why:'The homeowner answers in the Gate Call app on their phone: at home, at work or away.' },
+    { q:'Does the Gate Call sign need electricity?', o:['Yes, it plugs in at the gate','Yes, it runs on batteries','No: no wiring, no electricity and no batteries','Only at night'], a:2, why:'The sign is just a sign. All the smart parts run on the phones and the Gate Call server, so it works in load shedding.' },
+    { q:'Can the visitor see the homeowner\'s cellphone number?', o:['Yes, always','Only on a video call','No, the number stays private','Only if they scan twice'], a:2, why:'The homeowner\'s number is never shown to the visitor.' },
+    { q:'What does a home cost per month after the free trial?', o:['R29','R49','R99','R149'], a:1, why:'A home is R49 a month, or R490 a year. Every account starts with a 7-day free trial.' },
+    { q:'How long is the free trial?', o:['1 day','7 days','30 days','There is no trial'], a:1, why:'New accounts get 7 days free.' },
+    { q:'What can a visitor do if nobody answers?', o:['Nothing','Leave a message for the homeowner','Open the gate','Call the police through the sign'], a:1, why:'If nobody answers, the visitor can leave a message and the homeowner is alerted.' }
+  ] },
+{ n:2, title:'How it works', sub:'Step by step, from the visitor to the homeowner',
+  video:'/security/gatecall-security.mp4?v=1',
+  lesson:
+  '<div class="card"><h3>The visitor (no app needed)</h3><ol><li>Scans the QR code with the phone camera, or taps the phone on the NFC spot.</li><li>A web page opens: "Call the house". They allow the microphone.</li><li>They can pick a reason: Family, Friend, Delivery, Service, Visitor or Emergency.</li><li>They choose <b>Video call</b> or <b>Voice call</b>.</li><li>If nobody answers, they can leave a written message.</li></ol><p class="small">The visitor page works in English, isiZulu, Afrikaans, Xitsonga and Sesotho.</p></div>' +
+  '<div class="card"><h3>The homeowner (Gate Call app, Android)</h3><ul><li>The phone rings like a normal call, even when it is locked.</li><li>The ringing screen shows the gate, the reason, and whether it is a video or voice call.</li><li>They answer, see and talk to the visitor, or decline.</li><li>On a voice call they can tap <b>See who\'s there</b> to ask the visitor to turn their camera on.</li><li>Every visit is saved in the app\'s history.</li></ul></div>' +
+  '<div class="card"><h3>Waking a sleeping phone</h3><p>Phones put apps to sleep to save battery. Gate Call uses several ways to make sure the phone still rings:</p><ul><li>A fast push notification.</li><li>An "always ready" link that keeps the app awake (the quiet "Your gate is ready to receive visitors" notification).</li><li>A quick wake-up call from Gate Call\'s number <b>061 711 8380</b>, which the app hangs up and turns into the visitor screen.</li><li>A wake-up SMS from the same number if the app has not answered after a few seconds.</li></ul><p>This is why the <b>phone setup (Ring reliably)</b> in Module 4 is so important.</p></div>' +
+  '<div class="card"><h3>More features</h3><ul><li><b>Call receivers</b>: other people whose phones ring.</li><li><b>Backup number</b>: rings if nobody answers.</li><li><b>Do not disturb</b> and <b>quiet hours</b>: visitors can still leave a message.</li><li><b>Saved and blocked callers</b>: recognise regular visitors, block nuisance ones.</li><li><b>SMS when I miss a visitor</b>, even when data is off.</li></ul></div>' +
+  '<div class="tip"><p><b>Billing in one line:</b> 7 days free, then the customer pays by card in the app. No payment means calls switch off, and they switch back on the moment the customer pays.</p></div>',
+  quiz:[
+    { q:'Does the visitor need to install an app?', o:['Yes, the Gate Call app','No, a web page opens when they scan','Yes, WhatsApp','Only on iPhone'], a:1, why:'Visitors need no app. Scanning opens the Gate Call web page in their browser.' },
+    { q:'What two kinds of call can a visitor choose?', o:['SMS or email','Video call or voice call','Landline or cellphone','WhatsApp or Telegram'], a:1, why:'The visitor taps Video call or Voice call.' },
+    { q:'What is the number 061 711 8380 used for?', o:['Customers call it to order','It gives a sleeping phone a quick wake-up call and SMS','It is the police line','It is the homeowner\'s number'], a:1, why:'It is the Gate Call dialer number: a quick wake-up call or SMS that makes sure a sleeping phone rings.' },
+    { q:'On a voice call, how can the homeowner see the visitor?', o:['They can\'t','Tap "See who\'s there" to ask the visitor to turn on the camera','Walk to the gate','Send an SMS'], a:1, why:'"See who\'s there" asks the visitor to turn on their camera.' },
+    { q:'What happens if the customer has not paid after the free trial?', o:['Nothing changes','Calls switch off until they pay, then switch back on straight away','The sign is removed','They are charged double'], a:1, why:'Calls switch off when unpaid and come back on the moment a payment lands.' },
+    { q:'What are "Call receivers"?', o:['People whose phones also ring for visitors','Visitors who were blocked','Security guards','Delivery companies'], a:0, why:'Call receivers are extra people on the account whose phones ring when a visitor scans.' },
+    { q:'Which languages does the visitor page offer?', o:['English only','English and Afrikaans','English, isiZulu, Afrikaans, Xitsonga and Sesotho','Any language Google supports'], a:2, why:'The visitor page has five languages.' }
+  ] },
+{ n:3, title:'How to sell Gate Call', sub:'The pitch, selling points and handling objections',
+  video:'/training/m3.mp4?v=1',
+  lesson:
+  '<div class="card"><h3>Before you knock</h3><ul><li>Have your demo sign and a phone with the Gate Call app ready to show a live call.</li><li>Wear your Gate Call ID and be friendly. You are solving a real problem for them.</li><li>Look for good prospects: no intercom, a broken intercom, a delivery box, a dog sign, a business gate.</li></ul></div>' +
+  '<div class="card"><h3>The 30-second pitch</h3><p>"Hi, I\'m [name] from Gate Call. Have you ever missed a delivery or a visitor because nobody could reach you at the gate? Gate Call is a sign for your gate: visitors scan it with their phone and your phone rings, wherever you are. You see them on video and talk to them, and they never see your number. No wiring, no electricity, works in load shedding. It\'s free for 7 days, then R49 a month. Can I show you how it works? It takes one minute."</p></div>' +
+  '<div class="card"><h3>Show, don\'t tell</h3><ol><li>Hand them your demo sign.</li><li>Ask them to scan it with their own phone.</li><li>Your phone rings: answer it and talk to them on video.</li><li>Say: "That\'s exactly what your visitors will do. And this could be your phone ringing at work."</li></ol><p>A live demo sells far better than any explanation.</p></div>' +
+  '<div class="card"><h3>Top selling points</h3><ul><li>Never miss a delivery or visitor again, even at work.</li><li>See who is at the gate before you go out (safety).</li><li>Your cellphone number stays private.</li><li>No wiring, no electricity, works in load shedding, nothing to break.</li><li>Cheaper than an intercom: R49 a month, first 7 days free.</li><li>Your family can answer too (Call receivers).</li></ul></div>' +
+  '<div class="card"><h3>Handling objections</h3><table>' +
+  '<tr><th>They say</th><th>You say</th></tr>' +
+  '<tr><td>"I already have an intercom."</td><td>"Does it work when you\'re at work, or in load shedding? Gate Call rings your phone anywhere."</td></tr>' +
+  '<tr><td>"It\'s too expensive."</td><td>"It\'s R49 a month, less than R2 a day, and the first 7 days are free. One missed delivery costs more."</td></tr>' +
+  '<tr><td>"I don\'t want strangers calling me."</td><td>"They never see your number. You can block nuisance callers and set quiet hours."</td></tr>' +
+  '<tr><td>"What if someone steals the sign?"</td><td>"It\'s just a sign: nothing valuable to steal, and we can replace it."</td></tr>' +
+  '<tr><td>"I have an iPhone."</td><td>"The app is for Android right now. Anyone in the house with an Android phone can be the one who answers."</td></tr>' +
+  '<tr><td>"Let me think about it."</td><td>"No problem. The first 7 days are free, so you can try it with no risk. Shall we set it up now?"</td></tr></table></div>' +
+  '<div class="card"><h3>Closing</h3><ul><li>Ask for the sale: "Shall we put it up for you now?"</li><li>Set it up on the spot (Module 4) and make a test call together.</li><li>Leave them happy: show them the history and how to switch calls off at night.</li><li>Ask: "Do you know a neighbour who would like this too?"</li></ul></div>' +
+  '<div class="tip"><p><b>Golden rule:</b> never leave a sale until the customer\'s phone has rung from their own gate.</p></div>',
+  quiz:[
+    { q:'What is the best way to show a customer how Gate Call works?', o:['Give them a brochure','Let them scan your demo sign so your phone rings and you talk on video','Describe it in detail','Send them the website link'], a:1, why:'A live demo with your demo sign sells far better than any explanation.' },
+    { q:'A customer says "It\'s too expensive." What is a good answer?', o:['"OK, sorry to bother you."','"It\'s R49 a month, less than R2 a day, and the first 7 days are free."','"Everyone else has it."','"I can give it to you for free forever."'], a:1, why:'Break the price down and remind them of the free 7-day trial. Never promise discounts you cannot give.' },
+    { q:'A customer worries that strangers will get their number. What do you say?', o:['"That can happen."','"Visitors never see your number, and you can block nuisance callers."','"Change your number."','"Only use it in the day."'], a:1, why:'The homeowner\'s number is always private, and they can block callers and set quiet hours.' },
+    { q:'A customer has an iPhone. What is the honest answer?', o:['"It works on iPhone."','"The app is Android for now. Anyone in the house with an Android phone can answer."','"Buy an Android."','"Don\'t worry about it."'], a:1, why:'Be honest: the app is Android only for now. Another household member with Android can be the call receiver.' },
+    { q:'What is the golden rule before you leave a sale?', o:['Get paid in cash','The customer\'s phone must ring from their own gate (test call)','Take a selfie','Leave a brochure'], a:1, why:'Always finish with a test call from the customer\'s own gate.' },
+    { q:'Which is a strong selling point?', o:['It needs a professional electrician','It works in load shedding: no wiring, no electricity','It only works at home','It replaces the alarm system'], a:1, why:'No wiring, no electricity and it works in load shedding.' },
+    { q:'Good prospects to knock on are…', o:['Only big mansions','Homes with no or broken intercom, delivery boxes, businesses','Only people you know','Nobody, wait for them to call'], a:1, why:'Look for gates with no intercom, broken intercoms, delivery boxes and businesses.' }
+  ] },
+{ n:4, title:'How to set up Gate Call', sub:'Installing the app, linking the sign and making every phone ring',
+  video:'/training/m4.mp4?v=1',
+  lesson:
+  '<div class="card"><h3>1. Install the app (Android)</h3><ol><li>On the customer\'s phone open <b>gatecall.camedia.online/app</b> (or scan the download QR on the poster).</li><li>Tap download. If the phone asks, allow <b>"Install unknown apps"</b> for the browser, then tap Install.</li><li>Open Gate Call.</li></ol></div>' +
+  '<div class="card"><h3>2. Sign in</h3><ol><li>Type the customer\'s cellphone number.</li><li>Type the SMS code they receive.</li><li>Accept the terms and add their name.</li></ol></div>' +
+  '<div class="card"><h3>3. Link the gate sign</h3><ol><li>Tap <b>Scan my gate sign</b> and scan the QR code on the sign (or type the code printed on it, e.g. GC100021).</li><li>Give the gate a name (e.g. "Main gate") and the house number.</li><li>The 7-day free trial starts now.</li></ol></div>' +
+  '<div class="card"><h3>4. Ring reliably (most important!)</h3><p>Open <b>Settings → Ring reliably</b> and do <b>every</b> step. Each step has a button that opens the right phone setting:</p><ol><li><b>Save 061 711 8380 as "Gate Call"</b> in contacts.</li><li><b>Allow the wake-up call</b> (phone and call logs).</li><li><b>Allow the wake-up SMS.</b></li><li><b>Allow notifications</b>, including "Incoming visitor", on the lock screen.</li><li><b>Allow full-screen calls</b> (so it rings like a normal call when locked).</li><li><b>Stop battery saving</b>: set Gate Call to "Unrestricted" / "Don\'t optimise".</li><li><b>Allow Gate Call to start by itself</b> (Autostart). The steps depend on the phone make, see below.</li><li><b>Do Not Disturb</b>: add Gate Call as an allowed app, keep ring volume up.</li></ol></div>' +
+  '<div class="card"><h3>Phone makes: extra steps</h3><table>' +
+  '<tr><th>Make</th><th>What to do</th></tr>' +
+  '<tr><td>Samsung</td><td>Battery → Background usage limits → <b>Never sleeping apps</b> → add Gate Call. Make sure it is NOT in Sleeping or Deep sleeping apps.</td></tr>' +
+  '<tr><td>Huawei / Honor</td><td>App launch → find Gate Call → turn OFF "Manage automatically", then switch ON Auto-launch, Secondary launch and Run in background. Lock Gate Call in recent apps.</td></tr>' +
+  '<tr><td>Xiaomi / Redmi / Poco</td><td>Switch ON <b>Autostart</b>. Battery saver for Gate Call: <b>No restrictions</b>. Lock Gate Call in recent apps.</td></tr>' +
+  '<tr><td>Oppo / Realme / OnePlus</td><td>Allow Auto launch and background activity. Lock Gate Call in recent apps.</td></tr>' +
+  '<tr><td>Tecno / Infinix / itel</td><td>Phone Master → Auto-start management → switch ON Gate Call. Allow background running. Lock in recent apps.</td></tr>' +
+  '<tr><td>Vivo</td><td>Allow Autostart and high background power use. Lock in recent apps.</td></tr></table><p class="small">"Lock in recent apps": open the recent apps screen, press and hold Gate Call (or pull it down) and tap the lock.</p></div>' +
+  '<div class="card"><h3>5. Test it (every time!)</h3><ol><li>Swipe Gate Call closed and lock the phone.</li><li>Scan the customer\'s gate sign with <b>your</b> phone and tap call.</li><li>The customer\'s phone must ring on the full screen. Answer and talk.</li><li>If it does not ring: go back to Ring reliably and check every step, then test again.</li></ol></div>' +
+  '<div class="card"><h3>6. Mount the sign</h3><ul><li>Chest height, where visitors can see and reach it. Not behind bars or in deep shadow.</li><li>Wall (brick/plaster): 6 mm masonry bit, 6 mm wall plugs, stainless steel screws and washers.</li><li>Palisade/steel gate: UV-resistant heavy-duty cable ties (black, at least 4.8 mm wide).</li><li>Always ask the owner before drilling, and avoid electric gate, intercom and alarm wiring.</li><li>Scan it once mounted to check it works.</li></ul></div>' +
+  '<div class="tip"><p><b>Before you leave:</b> the customer has the app, the sign is linked and mounted, every Ring reliably step is done, and their phone rang from the gate while locked.</p></div>',
+  quiz:[
+    { q:'Where does the customer download the Gate Call app?', o:['Google Play Store','gatecall.camedia.online/app','Apple App Store','WhatsApp'], a:1, why:'The app downloads from gatecall.camedia.online/app (allow "Install unknown apps" if asked).' },
+    { q:'How do you link the gate sign to the customer\'s account?', o:['Call the office','In the app, tap "Scan my gate sign" and scan it (or type its code)','Email a photo of the sign','It links by itself'], a:1, why:'Scan the sign in the app, or type the code printed on it.' },
+    { q:'Which setup screen makes sure the phone rings even when the app is asleep?', o:['Billing','Ring reliably','Call receivers','Appearance'], a:1, why:'Settings → Ring reliably walks through every setting the phone needs.' },
+    { q:'On a Samsung phone, where must Gate Call be added?', o:['Sleeping apps','Deep sleeping apps','Never sleeping apps','Games'], a:2, why:'Add Gate Call to Never sleeping apps, and make sure it is not in Sleeping or Deep sleeping apps.' },
+    { q:'On Huawei, what must you turn OFF in App launch for Gate Call?', o:['Auto-launch','"Manage automatically"','Notifications','Wi-Fi'], a:1, why:'Turn OFF "Manage automatically", then switch ON Auto-launch, Secondary launch and Run in background.' },
+    { q:'Which number should the customer save as "Gate Call"?', o:['087 551 1739','061 711 8380','Their own number','No number'], a:1, why:'061 711 8380 is the wake-up call and SMS number. Saving it shows "Gate Call" instead of an unknown number.' },
+    { q:'How do you test the setup properly?', o:['Ask the customer if it works','Close the app, lock the phone, scan the sign with your phone and make sure it rings full-screen','Restart the phone','Send an SMS'], a:1, why:'Always close the app, lock the phone and do a real test call from the gate.' },
+    { q:'What do you use to mount a sign on a palisade gate?', o:['Sticky tape only','UV-resistant heavy-duty cable ties','Glue','String'], a:1, why:'Use UV-resistant heavy-duty black cable ties (cheap white ones go brittle in the sun).' }
+  ] }
+];
+
+/* ---------------------------------------------------------------- state (kept on this phone) */
+var st = load();
+function load() { try { return JSON.parse(localStorage.getItem('gc_training') || '{}'); } catch (e) { return {}; } }
+function save() { try { localStorage.setItem('gc_training', JSON.stringify(st)); } catch (e) {} }
+st.passed = st.passed || {};
+function doneCount() { return MODULES.filter(function (m) { return st.passed[m.n]; }).length; }
+function show(html) { app.innerHTML = html; window.scrollTo(0, 0); }
+function header() {
+  return '<div class="top"><span class="brand">Gate Call training</span>' + (st.name ? '<span class="who">' + esc(st.name) + '<br><button class="back" id="chg">Not you?</button></span>' : '') + '</div>';
+}
+function wireHeader() { var c = $('chg'); if (c) c.onclick = function () { st = { passed: {} }; save(); start(); }; }
+
+/* ---------------------------------------------------------------- screens */
+function start() {
+  if (!st.name || !st.phone) return signIn();
+  home();
+}
+
+function signIn() {
+  show(header() + '<h1>Welcome to Gate Call training</h1>' +
+    '<div class="card"><p>Four short modules, each with a video, a lesson and a quiz. Pass each quiz (80%) to unlock the next one. Finish all four to become a certified Gate Call sales agent.</p></div>' +
+    '<form class="card" id="f" novalidate><b>Your details</b>' +
+    '<label>Name and surname<input id="nm" maxlength="80" autocomplete="name" placeholder="Thandi Nkosi"></label>' +
+    '<label>Cellphone number<input id="ph" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="082 123 4567"></label>' +
+    '<p class="err" id="err" hidden></p><button class="btn" type="submit">Start training</button></form>');
+  $('f').onsubmit = function (e) {
+    e.preventDefault();
+    var nm = $('nm').value.trim(), ph = $('ph').value.replace(/\D/g, '');
+    if (!nm || !(ph.length === 10 && ph[0] === '0')) { $('err').textContent = 'Please type your name and a 10-digit cellphone number.'; $('err').hidden = false; return; }
+    st.name = nm; st.phone = ph; save(); home();
+  };
+}
+
+function home() {
+  var d = doneCount();
+  var h = header() + '<h1>' + (d === 4 ? 'Training complete!' : 'Your training') + '</h1>' +
+    '<div class="card"><div class="top"><b>' + d + ' of 4 modules passed</b><span class="small">' + Math.round(d / 4 * 100) + '%</span></div><div class="bar"><i style="width:' + (d / 4 * 100) + '%"></i></div></div>';
+  MODULES.forEach(function (m, i) {
+    var open = i === 0 || st.passed[MODULES[i - 1].n];
+    var done = st.passed[m.n];
+    h += '<button class="card mod' + (done ? ' done' : '') + '" data-m="' + i + '"' + (open ? '' : ' disabled') + '>' +
+      '<span class="mnum">' + (done ? '✓' : m.n) + '</span><span class="t"><b>Module ' + m.n + ': ' + esc(m.title) + '</b><span>' +
+      (done ? 'Passed (' + done + ')' : open ? esc(m.sub) : 'Pass module ' + (m.n - 1) + ' first') + '</span></span></button>';
+  });
+  if (d === 4) h += '<button class="btn" id="cert">See my certificate</button>';
+  show(h);
+  wireHeader();
+  document.querySelectorAll('.mod').forEach(function (b) { b.onclick = function () { lesson(+b.dataset.m); }; });
+  if ($('cert')) $('cert').onclick = cert;
+}
+
+function lesson(i) {
+  var m = MODULES[i];
+  show(header() + '<button class="back" id="bk">‹ All modules</button>' +
+    '<h1>Module ' + m.n + ': ' + esc(m.title) + '</h1><p>' + esc(m.sub) + '</p>' +
+    '<div id="vbox"><div class="vidwait">The video for this module is coming soon. Read the lesson below.</div></div>' +
+    m.lesson +
+    '<button class="btn" id="go">Take the quiz (' + m.quiz.length + ' questions)</button>');
+  wireHeader();
+  $('bk').onclick = home;
+  $('go').onclick = function () { quiz(i); };
+  // Show the video only when it exists (keeps the page light: nothing downloads until they press play).
+  fetch(m.video, { method:'HEAD' }).then(function (r) {
+    if (!r.ok) return;
+    $('vbox').innerHTML = '<video controls playsinline preload="none" src="' + m.video + '"></video>';
+  }).catch(function () {});
+}
+
+function quiz(i) {
+  var m = MODULES[i], picks = {};
+  var h = header() + '<button class="back" id="bk">‹ Back to the lesson</button><h1>Module ' + m.n + ' quiz</h1><p>Pick one answer for each question. You need 80% to pass.</p>';
+  m.quiz.forEach(function (q, qi) {
+    h += '<div class="card q"><b>' + (qi + 1) + '. ' + esc(q.q) + '</b>' +
+      q.o.map(function (o, oi) { return '<button class="opt" data-q="' + qi + '" data-o="' + oi + '">' + esc(o) + '</button>'; }).join('') +
+      '<p class="why" id="why' + qi + '" hidden></p></div>';
+  });
+  h += '<p class="err" id="err" hidden></p><button class="btn" id="mark">Mark my answers</button>';
+  show(h);
+  wireHeader();
+  $('bk').onclick = function () { lesson(i); };
+  document.querySelectorAll('.opt').forEach(function (b) {
+    b.onclick = function () {
+      if ($('mark').dataset.done) return;
+      picks[b.dataset.q] = +b.dataset.o;
+      document.querySelectorAll('.opt[data-q="' + b.dataset.q + '"]').forEach(function (x) { x.classList.toggle('sel', x === b); });
+      $('err').hidden = true;
+    };
+  });
+  $('mark').onclick = function () {
+    if ($('mark').dataset.done) return result(i, $('mark').dataset.score);
+    var missing = m.quiz.findIndex(function (_, qi) { return picks[qi] === undefined; });
+    if (missing >= 0) { $('err').textContent = 'Please answer question ' + (missing + 1) + ' first.'; $('err').hidden = false; return; }
+    var score = 0;
+    m.quiz.forEach(function (q, qi) {
+      var ok = picks[qi] === q.a; if (ok) score++;
+      document.querySelectorAll('.opt[data-q="' + qi + '"]').forEach(function (x) {
+        var oi = +x.dataset.o; x.classList.remove('sel');
+        if (oi === q.a) x.classList.add('right'); else if (oi === picks[qi]) x.classList.add('wrong');
+      });
+      var w = $('why' + qi); w.innerHTML = (ok ? '<span class="ok">Correct.</span> ' : '<span style="color:var(--red);font-weight:800">Not quite.</span> ') + esc(q.why); w.hidden = false;
+    });
+    var passed = score / m.quiz.length >= PASS;
+    if (passed && !st.passed[m.n]) { st.passed[m.n] = score + '/' + m.quiz.length; save(); }
+    fetch(SUPABASE_URL + '/functions/v1/visit', { method:'POST', headers:{ 'Content-Type':'application/json', apikey:SUPABASE_KEY },
+      body:JSON.stringify({ action:'training', callerId:'train' + st.phone, name:st.name, phone:st.phone, module:m.n, score:score, total:m.quiz.length }) }).catch(function () {});
+    $('mark').dataset.done = '1'; $('mark').dataset.score = score;
+    $('mark').textContent = 'See my result';
+    $('mark').scrollIntoView({ behavior:'smooth', block:'center' });
+  };
+}
+
+function result(i, score) {
+  var m = MODULES[i], total = m.quiz.length, pct = Math.round(score / total * 100), passed = score / total >= PASS;
+  var next = MODULES[i + 1];
+  show(header() + '<h1>Module ' + m.n + ' result</h1>' +
+    '<div class="card"><div class="score" style="color:' + (passed ? 'var(--green)' : 'var(--red)') + '">' + score + ' / ' + total + '</div>' +
+    '<p style="text-align:center">' + pct + '%: ' + (passed ? '<b class="ok">Passed!</b>' : '<b style="color:var(--red)">Not yet. You need 80%.</b>') + '</p></div>' +
+    (passed ? (next ? '<button class="btn" id="nx">Start module ' + next.n + ': ' + esc(next.title) + '</button>' : '<button class="btn" id="ct">See my certificate</button>')
+            : '<button class="btn" id="rl">Read the lesson again</button><button class="ghost" id="rt">Try the quiz again</button>') +
+    '<button class="ghost" id="hm">All modules</button>');
+  wireHeader();
+  if ($('nx')) $('nx').onclick = function () { lesson(i + 1); };
+  if ($('ct')) $('ct').onclick = cert;
+  if ($('rl')) $('rl').onclick = function () { lesson(i); };
+  if ($('rt')) $('rt').onclick = function () { quiz(i); };
+  $('hm').onclick = home;
+}
+
+function cert() {
+  var d = new Date().toLocaleDateString('en-ZA', { day:'numeric', month:'long', year:'numeric' });
+  show(header() + '<div class="card cert"><span class="brand">Gate Call</span><h2>Certificate of completion</h2><p>This certifies that</p>' +
+    '<h1>' + esc(st.name) + '</h1><p>has passed all four Gate Call sales training modules:</p>' +
+    '<p>What is Gate Call · How it works · How to sell · How to set up</p><p class="small">' + d + '</p></div>' +
+    '<p class="small" style="text-align:center">Take a screenshot and send it to your manager.</p><button class="ghost" id="hm">All modules</button>');
+  wireHeader();
+  $('hm').onclick = home;
+}
+
+start();
+}
+</script>
+</body>
+</html>
