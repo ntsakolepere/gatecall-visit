@@ -26,7 +26,7 @@ window.GCDemo = (() => {
     try {
       const r = await call({ action: 'ring', ...who });
       switch (r.state) {
-        case 'ringing': return 'Your phone (' + r.phone + ') is ringing now. Answer it to hear Gate Call!';
+        case 'ringing': return 'Your phone (' + r.phone + ') will ring in a few seconds, from 061 711 8380. That\'s how Gate Call tells you a visitor is at your gate!';
         case 'not_ready': return 'Thanks! The demo calling line is being switched on right now. Your number is saved, and we\'ll call you to show you Gate Call.';
         case 'wait': return 'We just called ' + r.phone + '. Give it a minute before trying again.';
         case 'limit': return 'That\'s the most demo calls for today. Ready for the real thing? Tap "Get Gate Call" below.';
