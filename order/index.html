@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f2420">
 <title>Order Gate Call</title>
-<meta name="description" content="A gate sign with a QR code. Visitors scan it and call your phone, wherever you are, without seeing your number.">
+<meta name="description" content="A gate sign with a QR code and tap-to-call. Visitors scan it or tap their phone on it and call your phone, wherever you are, without seeing your number.">
 <style>
   :root { --bg:#0f2420; --card:#173630; --line:#24493f; --ink:#eef3ee; --mut:#9bb0a8; --gold:#e7b96a; --goldink:#1b1405; --red:#e5645b; --green:#5cc08a; }
   * { box-sizing:border-box; min-width:0; }
@@ -57,7 +57,7 @@ var Q = new URLSearchParams(location.search);
 var FROM = Q.get('from') === 'banner' ? 'banner' : Q.get('from') === 'plate' ? 'pamphlet' : 'website';   // 'plate' = the order QR on a gate sign
 
 var KINDS = {
-  home:       { title:'Home', head:'For your home', blurb:'One sign for your gate. Visitors scan it and call you, and never see your number.', perUnit:false,
+  home:       { title:'Home', head:'For your home', blurb:'One sign for your gate. Visitors scan it or tap their phone on it to call you, and never see your number.', perUnit:false,
                 pts:['Never miss a delivery or a visitor at the gate','Answer from anywhere: work, holiday, the back garden','Your number stays private'] },
   business:   { title:'Business', head:'For your business', blurb:'Your logo and name on the sign. Customers scan and call the business.', perUnit:false,
                 pts:['Customers reach you even when the gate is closed','Your logo and trading name on the sign','No receptionist needed at the gate'] },
@@ -117,7 +117,7 @@ function callerId() {
 function start() {
   show('<h1>Never miss a visitor at your gate</h1>' +
     '<div class="card"><b>What it does</b>' +
-      '<p>A weatherproof sign on your gate with a QR code. A visitor scans it, taps call, and your phone rings in the Gate Call app, wherever you are. ' +
+      '<p>A weatherproof sign on your gate with a QR code. A visitor scans it (or taps their phone on it), presses Call, and your phone rings in the Gate Call app, wherever you are. ' +
       'Talk to them, or they leave a message. They never see your number. No wiring, no electricity, works in load shedding.</p></div>' +
     '<div class="card"><b>What it is for</b><ul>' +
       '<li>Homes, businesses and schools</li><li>Complexes, townhouses, flats and office parks (a code for every unit or company)</li></ul>' +
@@ -151,7 +151,7 @@ function start() {
 
 /* ---------- Full online order (old flow, still reachable with ?shop=1) ---------- */
 function shop() {
-  show('<h1>Never miss a visitor at your gate</h1><p>A gate sign with a QR code. Visitors scan it and your phone rings through the Gate Call app, wherever you are. They never see your number.</p>' +
+  show('<h1>Never miss a visitor at your gate</h1><p>A gate sign with a QR code and tap-to-call. Visitors scan it, or simply tap their phone on it, and your phone rings through the Gate Call app, wherever you are. They never see your number.</p>' +
     '<div class="how"><div><b>1</b>Visitor scans your gate sign</div><div><b>2</b>Your phone rings in the Gate Call app</div><div><b>3</b>Talk, or they leave a message</div></div>' +
     '<h2>What is it for?</h2>' +
     Object.keys(KINDS).map(function (k) { var x = KINDS[k];

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gate Call</title>
-<meta name="description" content="Gate Call for your phone: visitors scan your gate sign and you answer here.">
+<meta name="description" content="Gate Call for your phone: visitors scan or tap your gate sign and you answer here.">
 <meta name="theme-color" content="#0f2420">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -118,7 +118,7 @@ function route() { if (!A) return; tab = (location.hash || '#home').slice(1); do
 function signIn() {
   $('nav').hidden = true;
   el('<div class="brand"><img src="icon-192.png" alt=""><b>Gate <span>Call</span></b></div>' +
-    '<h1>Welcome</h1><p>Visitors scan the sign on your gate and you answer here, wherever you are.</p>' +
+    '<h1>Welcome</h1><p>Visitors scan or tap the sign on your gate and you answer here, wherever you are.</p>' +
     (iOS && !standalone ? '<div class="warn"><b>iPhone: add Gate Call to your Home Screen first</b><p class="small">Tap the Share button <b>⎋</b> at the bottom of Safari, then <b>Add to Home Screen</b>. Open Gate Call from your Home Screen, so calls can ring your phone.</p></div>' : '') +
     '<div class="card"><label>Your cellphone number<input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="082 123 4567"></label>' +
     '<label style="display:flex;gap:10px;align-items:flex-start;color:var(--ink)"><input id="ag" type="checkbox" style="width:22px;height:22px;margin:2px 0 0"> <span>I agree to the <a href="../terms.html" target="_blank" style="color:var(--gold)">Terms</a> and <a href="../privacy.html" target="_blank" style="color:var(--gold)">Privacy Policy</a>.</span></label>' +
