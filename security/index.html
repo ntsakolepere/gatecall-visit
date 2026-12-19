@@ -163,8 +163,6 @@
     <label>Your name and surname<input id="name" maxlength="80" autocomplete="name" placeholder="Thandi Nkosi"></label>
     <label>Cellphone number<input id="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="082 123 4567"></label>
     <label>Email (optional)<input id="email" type="email" inputmode="email" maxlength="120" autocomplete="email"></label>
-    <label>Areas you cover<input id="areas" maxlength="80" placeholder="Lenasia, Ennerdale, Eldorado Park"></label>
-    <label>Residential clients<select id="size"><option value="">Choose…</option><option>Under 100</option><option>100 to 500</option><option>500 to 2,000</option><option>Over 2,000</option></select></label>
     <div class="lbl" style="margin:10px 0 6px;font-weight:600">How would you like your demo?</div>
     <div class="dtype" style="display:grid;gap:8px;margin-bottom:6px">
       <label style="display:flex;gap:10px;align-items:flex-start;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;cursor:pointer"><input type="radio" name="dtype" value="Visit at our offices (20 min)" checked style="width:auto;margin-top:3px"><span><b>We visit your offices</b><br><span class="small">A 20-minute live demo on a sign, an estate board and a visitor card.</span></span></label>
@@ -198,9 +196,9 @@ $('demo').onsubmit = function (e) {
   if (email && !/^\S+@\S+\.\S+$/.test(email)) { err.textContent = 'Check the email address.'; err.hidden = false; return; }
   err.hidden = true; $('send').disabled = true; $('send').textContent = 'Sending…';
   var dt = (document.querySelector('input[name=dtype]:checked') || {}).value || '-';
-  var note = ['Demo: ' + dt, dt.indexOf('offices') >= 0 ? 'Office: ' + ($('addr').value.trim() || '-') : '', 'Residential clients: ' + ($('size').value || '-'), 'Best time: ' + ($('when').value.trim() || '-')].filter(Boolean).join(' | ');
+  var note = ['Demo: ' + dt, dt.indexOf('offices') >= 0 ? 'Office: ' + ($('addr').value.trim() || '-') : '', 'Best time: ' + ($('when').value.trim() || '-')].filter(Boolean).join(' | ');
   fetch(SUPABASE_URL + '/functions/v1/visit', { method:'POST', headers:{ 'Content-Type':'application/json', apikey:SUPABASE_KEY },
-    body:JSON.stringify({ action:'lead', from:'security', callerId:callerId(), company:company, name:name, phone:phone, email:email, suburb:$('areas').value.trim(), note:note }) })
+    body:JSON.stringify({ action:'lead', from:'security', callerId:callerId(), company:company, name:name, phone:phone, email:email, note:note }) })
   .then(function (r) { return r.json(); })
   .then(function (r) {
     if (!r || !r.ok) throw new Error(r && r.error === 'busy' ? 'We are very busy right now. Please try again in a few minutes.' : 'Something went wrong. Please try again, or call 087 551 1739.');
