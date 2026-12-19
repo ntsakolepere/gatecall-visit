@@ -92,12 +92,24 @@
     <p>One Gate Call board goes at the estate's main gate, with a QR code and a tap circle for every house. A visitor without a tag (a new visitor, a contractor, a delivery) finds the house they are visiting, then scans or taps it.</p>
     <img src="estate-board.jpg" alt="Gate Call estate board with a QR code and tap circle for each house" style="width:100%;border-radius:16px;margin:10px 0">
     <p>The homeowner sees the visitor on video and talks to them at the gate. Then they tell your guard: let them in or not, I'm home or I'm not. Each house's board spot works exactly like its own gate sign.</p>
+    <h3 style="margin-top:18px">Visitors in cars? Hand them the visitor card</h3>
+    <p>Your guard keeps an A4 Gate Call visitor card at the boom (laminated, one per street). Drivers scan or tap the house they are visiting without getting out of the car, and the homeowner answers on video. No visitor book, no queue.</p>
+    <img src="visitor-card.jpg" alt="Gate Call A4 visitor card with a QR code and tap circle for each house" style="width:70%;max-width:340px;display:block;margin:10px auto;border-radius:12px">
+    <h3 style="margin-top:18px">Why estates choose Gate Call</h3>
+    <ul>
+      <li><b>Faster than the visitor book:</b> no forms, no queue at the boom.</li>
+      <li><b>Every visit logged:</b> the date, time and the house visited.</li>
+      <li><b>See who it is:</b> the homeowner sees the visitor on video before saying yes.</li>
+      <li><b>No numbers shared:</b> visitors never see the homeowner's number.</li>
+      <li><b>Fewer calls for your guards:</b> homeowners decide, guards act.</li>
+    </ul>
+    <p style="font-size:14px;opacity:.8">For new visitors and visitors without a tag. Residents and regulars keep using their tags.</p>
   </section>
 
   <section id="video">
     <h2>See how it works</h2>
     <video id="vid" controls playsinline preload="none" poster="poster.jpg" hidden>
-      <source src="gatecall-security.mp4?v=2" type="video/mp4">
+      <source src="gatecall-security.mp4?v=3" type="video/mp4">
     </video>
     <div class="vidwait" id="vidwait">The demo video is coming soon. Book a demo below and we will show you live.</div>
   </section>
@@ -164,7 +176,7 @@ var SUPABASE_KEY = 'sb_publishable_KdYI50_eGRfM2AUhcA5CfA_bBrOB_B7';   // public
 var $ = function (id) { return document.getElementById(id); };
 var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); };
 // Show the video once it exists (until then the "coming soon" box stays).
-fetch('gatecall-security.mp4?v=2', { method:'HEAD' }).then(function (r) { if (r.ok) { $('vid').hidden = false; $('vidwait').hidden = true; } }).catch(function () {});
+fetch('gatecall-security.mp4?v=3', { method:'HEAD' }).then(function (r) { if (r.ok) { $('vid').hidden = false; $('vidwait').hidden = true; } }).catch(function () {});
 function callerId() {
   try { var k = localStorage.getItem('gc_caller'); if (!k) { k = 'web' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('gc_caller', k); } return k; }
   catch (e) { return 'web' + Math.random().toString(36).slice(2) + Date.now().toString(36); }
