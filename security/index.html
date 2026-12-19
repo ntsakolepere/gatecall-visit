@@ -69,91 +69,133 @@
 .dtype label{display:flex!important;flex-direction:row!important;gap:10px;align-items:flex-start}
 .dtype input{display:inline-block!important;width:20px!important;height:20px;flex:none;margin:2px 0 0!important;padding:0!important}
 .dtype label:has(input:checked){border-color:var(--gold,#e6b96b)!important;background:rgba(230,185,107,.08)}
+  .imagine { list-style:none; padding:0; margin:4px 0 2px; display:flex; flex-direction:column; gap:9px; }
+  .imagine li { position:relative; padding-left:26px; color:rgba(255,255,255,.9); line-height:1.45; }
+  .imagine li:before { content:""; position:absolute; left:0; top:4px; width:15px; height:15px; border-radius:50%; background:var(--gold); }
+  .imagine b, b.w { color:#fff; }
+  a.ghostlink { display:block; text-align:center; text-decoration:none; font-weight:700; font-size:15px; color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:14px; padding:12px; }
+  .kick { color:var(--gold); font-weight:800; font-size:12.5px; letter-spacing:1.4px; }
+  .what { display:flex; flex-direction:row; gap:14px; align-items:flex-start; }
+  .what img { width:38%; max-width:200px; flex:none; border-radius:10px; }
+  .ask { background:linear-gradient(160deg,#1c4339,#122b25); border:1px solid var(--gold); border-radius:18px; padding:18px; display:flex; flex-direction:column; gap:10px; }
+  .tick { list-style:none; padding:0; display:flex; flex-direction:column; gap:7px; }
+  .tick li { position:relative; padding-left:24px; }
+  .tick li:before { content:"✓"; position:absolute; left:0; color:var(--green); font-weight:900; }
+  .tick b { color:#fff; }
+  .hw img { width:100%; border-radius:10px; aspect-ratio:3/2; object-fit:cover; }
+  .opt .earn { color:var(--gold); font-size:14px; font-weight:700; }
+  .card.step { flex-direction:row; }
 </style>
 </head>
 <body>
 <main>
-  <div class="top"><span class="brand">Gate Call</span><span class="steps">For security companies</span></div>
+  <div class="top"><span class="brand">Gate Call</span><span class="steps">Exclusive partner proposal</span></div>
 
   <section class="hero">
-    <span class="pill">EXCLUSIVE PARTNER INVITATION</span>
-    <h1>A smart gate intercom for every resident you protect</h1>
-    <p>We are inviting a select few security companies to partner with Gate Call, with only one partner per area. Give your residents and estates a smart gate intercom, take everyday gate calls off your guards, and earn a new monthly income.</p>
-    <a class="cta" href="#demo">Claim your area: book a demo</a>
-  </section>
-
-  <h2>What Gate Call is</h2>
-  <div class="card">
-    <p>Gate Call is a weatherproof sign on the resident's gate. It turns any visitor's phone into an intercom: no wiring, no electricity, nothing to break.</p>
-    <div class="step"><div class="num">1</div><p><b style="color:var(--ink)">Scan or tap.</b> The visitor scans the QR code with their phone camera, or simply taps their phone on the sign. Gate Call signs have tap-to-call built in, so phones with NFC switched on don't even need to scan.</p></div>
-    <div class="step"><div class="num">2</div><p><b style="color:var(--ink)">The homeowner's phone rings,</b> wherever they are: at home, at work or away. The visitor chooses a video or voice call.</p></div>
-    <div class="step"><div class="num">3</div><p><b style="color:var(--ink)">They see and talk to the visitor.</b> The homeowner's number is never shown. If nobody answers, the visitor can leave a message.</p></div>
-  </div>
-
-  <section id="estates">
-    <h2>Gated communities and estates</h2>
-    <p>One Gate Call board goes at the estate's main gate, with a QR code and a tap circle for every house. A visitor without a tag (a new visitor, a contractor, a delivery) finds the house they are visiting, then scans or taps it.</p>
-    <img src="estate-board.jpg" alt="Gate Call estate board with a QR code and tap circle for each house" style="width:100%;border-radius:16px;margin:10px 0">
-    <p>The homeowner sees the visitor on video and talks to them at the gate. Then they tell your guard: let them in or not, I'm home or I'm not. Each house's board spot works exactly like its own gate sign.</p>
-    <h3 style="margin-top:18px">Visitors in cars? Hand them the visitor card</h3>
-    <p>Your guard keeps an A4 Gate Call visitor card at the boom (laminated, one per street). Drivers scan or tap the house they are visiting without getting out of the car, and the homeowner answers on video. No visitor book, no queue.</p>
-    <img src="visitor-card.jpg" alt="Gate Call A4 visitor card with a QR code and tap circle for each house" style="width:70%;max-width:340px;display:block;margin:10px auto;border-radius:12px">
-    <h3 style="margin-top:18px">Why estates choose Gate Call</h3>
-    <ul>
-      <li><b>Faster than the visitor book:</b> no forms, no queue at the boom.</li>
-      <li><b>Every visit logged:</b> the date, time and the house visited.</li>
-      <li><b>See who it is:</b> the homeowner sees the visitor on video before saying yes.</li>
-      <li><b>No numbers shared:</b> visitors never see the homeowner's number.</li>
-      <li><b>Fewer calls for your guards:</b> homeowners decide, guards act.</li>
+    <span class="pill">ONE SECURITY PARTNER PER AREA</span>
+    <h1>Imagine every gate you protect had its own smart intercom</h1>
+    <ul class="imagine">
+      <li><b>Fewer, more accurate call-outs.</b> Your patrols go to real incidents, not to parcels, guests and contractors.</li>
+      <li><b>Your clients talk to their visitors</b> on video, from home, work or anywhere, without opening the gate.</li>
+      <li><b>No more visitor books at estates.</b> Visitors call the house, and the homeowner tells your guard to let them in.</li>
+      <li><b>Your logo on every gate</b> on the street, advertising you to every neighbour.</li>
+      <li><b>A new monthly income</b> on top of your security fee, and clients who stay with you longer.</li>
+      <li><b>No wiring, no power, nothing to steal.</b> It's just a sign, and it works in load shedding.</li>
     </ul>
-    <p style="font-size:14px;opacity:.8">For new visitors and visitors without a tag. Residents and regulars keep using their tags.</p>
+    <a class="cta" href="#demo">Book a demo: at your offices or online</a>
+    <a class="ghostlink" href="GateCall-Security-Partner-Proposal.pdf" download>Download the 3-page proposal (PDF)</a>
   </section>
 
-  <section id="video">
-    <h2>See how it works</h2>
+  <section id="video" class="card">
+    <h2 style="margin:0">See it in 90 seconds</h2>
     <video id="vid" controls playsinline preload="none" poster="poster.jpg" hidden>
       <source src="gatecall-security.mp4?v=3" type="video/mp4">
     </video>
-    <div class="vidwait" id="vidwait">The demo video is coming soon. Book a demo below and we will show you live.</div>
+    <div class="vidwait" id="vidwait">The video is loading. Book a demo below and we will show you live.</div>
   </section>
 
   <section class="card">
-    <b>The problem</b>
-    <p>Residents get visitors they cannot see or reach: couriers, contractors, family, strangers. Guards get sent out for things the homeowner could have handled with one call, and real emergencies get mixed in with the noise.</p>
-    <b style="margin-top:6px">With Gate Call</b>
-    <p>Everyday visitors are handled by the resident on their phone. At estates, the homeowner tells your guard whether to let the visitor in, so your team only deals with what matters.</p>
+    <span class="kick">WHAT GATE CALL IS</span>
+    <div class="what">
+      <img src="sign.webp" alt="A Gate Call gate sign with a QR code and a tap circle">
+      <div>
+        <p>Gate Call is a weatherproof sign on the gate that turns any visitor's phone into an intercom. The visitor <b class="w">scans the QR code or taps their phone</b> on the sign. The homeowner's phone rings wherever they are, they see the visitor on video and talk to them. Their number is never shown, and visitors need no app.</p>
+        <p style="margin-top:8px">Gate Call works for houses, townhouses and complexes, estates and gated communities, schools and businesses.</p>
+      </div>
+    </div>
   </section>
 
-  <h2>What your company gets</h2>
+  <section class="ask">
+    <h2 style="margin:0;color:var(--gold)">Can we show you? At your offices or online</h2>
+    <p>We'd like a short meeting: a 20-minute visit to your offices, or a 30-minute online meeting if you prefer. We'll show Gate Call working live on a sign, an estate board and a visitor card, and propose a partnership in your areas. We are partnering area by area, with only one security company per area.</p>
+    <a class="cta" href="#demo">Book my demo</a>
+  </section>
+
+  <span class="kick">THE ADVANTAGES</span>
+  <h2 style="margin-top:-8px">Good for your company, better for your clients</h2>
   <div class="grid two">
-    <div class="card ben"><div class="ic">🚨</div><div><b>Emergency alerts (coming for partners)</b><p>Visitors can already flag an emergency to the homeowner. Next for our partners: alerts straight to your control room, with the address and time.</p></div></div>
-    <div class="card ben"><div class="ic">🚗</div><div><b>Fewer wasted call-outs</b><p>Residents handle couriers, guests and contractors themselves, so your patrols go where they are really needed.</p></div></div>
-    <div class="card ben"><div class="ic">📋</div><div><b>Visitor records</b><p>Every visit is saved with the date, time and gate. Useful for follow-up after an incident.</p></div></div>
-    <div class="card ben"><div class="ic">💰</div><div><b>New monthly income</b><p>Earn on every Gate Call subscription you sell or bundle, on top of your normal security fee.</p></div></div>
-    <div class="card ben"><div class="ic">🤝</div><div><b>Clients who stay</b><p>An extra service in your package makes your residents less likely to switch to another company.</p></div></div>
-    <div class="card ben"><div class="ic">🏷️</div><div><b>Your brand on every gate</b><p>Co-branded signs ("Protected by your company · Gate Call") advertise you on every street, to every neighbour.</p></div></div>
-    <div class="card ben"><div class="ic">🔌</div><div><b>Nothing to install or maintain</b><p>No wiring, no electricity, works in load shedding. The sign goes up in minutes.</p></div></div>
-    <div class="card ben"><div class="ic">🏘️</div><div><b>A foot in the door</b><p>Residents who are not your clients yet see your name on their neighbours' gates.</p></div></div>
+    <div class="card"><b class="w" style="font-size:17px">For your company</b><ul class="tick">
+      <li><b>Fewer wasted call-outs:</b> everyday visitors are handled by the resident.</li>
+      <li><b>Your brand on every street:</b> co-branded signs, estate boards and visitor cards.</li>
+      <li><b>New monthly income:</b> earn on every subscription you sell or bundle.</li>
+      <li><b>Clients stay longer:</b> an extra service in your package.</li>
+      <li><b>Easy to roll out:</b> a sign goes up in minutes, no wiring or power.</li>
+    </ul></div>
+    <div class="card"><b class="w" style="font-size:17px">For your clients</b><ul class="tick">
+      <li><b>Never miss a visitor or a delivery,</b> even when they're out.</li>
+      <li><b>Talk before they open:</b> no walking out to strangers.</li>
+      <li><b>See who it is</b> on video, from anywhere.</li>
+      <li><b>Their number stays private.</b> Visitors never see it.</li>
+      <li><b>Every visit saved</b> with the date and time in their app.</li>
+    </ul></div>
   </div>
 
-  <h2>How it works with your control room</h2>
-  <div class="card">
-    <div class="step"><div class="num">1</div><p><b style="color:var(--ink)">A visitor scans or taps the sign</b> on the resident's gate and taps Video call or Voice call.</p></div>
-    <div class="step"><div class="num">2</div><p><b style="color:var(--ink)">The resident answers on their phone,</b> sees who is there and talks to them, even when away from home.</p></div>
-    <div class="step"><div class="num">3</div><p><b style="color:var(--ink)">At an estate gate?</b> The resident tells your guard: let them in, or not. No phoning around, no guessing.</p></div>
-    <div class="step"><div class="num">4</div><p><b style="color:var(--ink)">You respond to what matters,</b> and every visit stays on record for follow-up.</p></div>
-  </div>
-
-  <h2>Ways to partner</h2>
+  <span class="kick">HOW IT WORKS</span>
   <div class="grid three">
-    <div class="card opt"><span class="tag">OPTION A</span><h3>Reseller</h3><p>Offer Gate Call to your residents. We pay you a commission for every sign that goes live.</p></div>
-    <div class="card opt"><span class="tag">OPTION B</span><h3>Bundle</h3><p>Add Gate Call to your monthly package. We bill you a discounted bulk rate per home, and you keep the margin.</p></div>
-    <div class="card opt"><span class="tag">OPTION C</span><h3>Full partner</h3><p>Co-branded signs and estate boards, plus control room alerts and a partner dashboard as they launch.</p></div>
+    <div class="card hw"><img src="scan.jpg" alt=""><div class="step"><div class="num">1</div><p><b class="w">Scan or tap.</b> QR code with the camera, or tap with NFC switched on. No app.</p></div></div>
+    <div class="card hw"><img src="ring.jpg" alt=""><div class="step"><div class="num">2</div><p><b class="w">The phone rings,</b> wherever the homeowner is.</p></div></div>
+    <div class="card hw"><img src="talk.jpg" alt=""><div class="step"><div class="num">3</div><p><b class="w">They talk</b> on video or voice. The number is never shown.</p></div></div>
   </div>
 
-  <div class="card" style="border-color:var(--gold)">
-    <b style="color:var(--gold)">Exclusive partner offer</b>
-    <p>We only partner with one security company per area, so your competitors can't offer it to your residents. Start with a free 30-day pilot for 20 of your residents. At the end we show you the numbers: visitors handled, call-outs avoided and alerts sent.</p>
+  <span class="kick">GATED COMMUNITIES AND ESTATES</span>
+  <h2 style="margin-top:-8px">One board at the main gate, a code for every house</h2>
+  <div class="card">
+    <img src="estate-board.jpg" alt="Gate Call estate board with a QR code and tap circle for each house" style="width:100%;border-radius:12px">
+    <p><b class="w">A first-time or unexpected visitor</b> finds the house, scans or taps, and talks to the homeowner, who tells your guard: let them in or not.</p>
+  </div>
+  <div class="card what">
+    <img src="visitor-card.jpg" alt="Gate Call A4 visitor card" style="border-radius:10px">
+    <div>
+      <b class="w" style="font-size:17px">Visitors in cars? The A4 visitor card</b>
+      <p style="margin-top:6px">Your guard hands it to the visitor, who scans or taps the house they are visiting and video calls the owners. No numbers are ever shared.</p>
+      <ul class="tick" style="margin-top:10px">
+        <li><b>Faster than the visitor book:</b> no forms, no queue.</li>
+        <li><b>Every visit logged:</b> date, time and house.</li>
+        <li><b>See who it is</b> on video before saying yes.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="kick">WAYS TO PARTNER</span>
+  <h2 style="margin-top:-8px">Choose how you want to grow with Gate Call</h2>
+  <div class="grid three">
+    <div class="card opt"><span class="tag">OPTION A</span><h3>Reseller</h3><p>Offer Gate Call to your clients and estates. We handle the app, billing and support.</p><p class="earn">You earn: a commission for every sign that goes live.</p></div>
+    <div class="card opt"><span class="tag">OPTION B</span><h3>Bundle</h3><p>Add Gate Call to your monthly package. We bill you a discounted bulk rate per home.</p><p class="earn">You earn: the margin between your price and our bulk rate.</p></div>
+    <div class="card opt"><span class="tag">OPTION C</span><h3>Full partner</h3><p>Co-branded signs, estate boards and visitor cards across your area, plus new partner tools as they launch.</p><p class="earn">You earn: bundle margin, exclusivity and the strongest brand presence.</p></div>
+  </div>
+  <p class="small">Clients pay R49 a month per home after a 7-day free trial. Estates: R49 per house per month, billed to homeowners or the HOA. Commission and bulk rates are agreed per area.</p>
+
+  <div class="grid two">
+    <div class="ask"><span class="kick">EXCLUSIVE</span><h2 style="margin:0">One security partner per area</h2><p>Once you claim an area, your competitors cannot offer Gate Call to your clients there.</p></div>
+    <div class="ask"><span class="kick">FREE PILOT</span><h2 style="margin:0">30 days, 20 homes or one estate street</h2><p>We supply and set up the signs, board or visitor card, then review the results with you.</p></div>
+  </div>
+
+  <span class="kick">NEXT STEPS</span>
+  <div class="grid two">
+    <div class="card step"><div class="num">1</div><p><b class="w">Meet us.</b> A 20-minute visit to your offices, or a 30-minute online meeting.</p></div>
+    <div class="card step"><div class="num">2</div><p><b class="w">Claim your area.</b> Choose your option and the areas you want to secure.</p></div>
+    <div class="card step"><div class="num">3</div><p><b class="w">Run the free pilot.</b> 20 homes or one estate street. Signs go up in minutes.</p></div>
+    <div class="card step"><div class="num">4</div><p><b class="w">Roll out.</b> Expand across your clients and estates with your logo on every gate.</p></div>
   </div>
 
   <form class="card" id="demo" novalidate>
@@ -173,7 +215,11 @@
     <p class="err" id="err" hidden></p>
     <button class="btn" type="submit" id="send">Book my demo</button>
   </form>
-  <p class="small" style="text-align:center">Prefer to talk now? Call <a href="tel:0875511739" style="color:var(--gold)">087 551 1739</a></p>
+
+  <div class="card" style="text-align:center">
+    <p>Prefer to talk now? Call <a href="tel:0875511739" style="color:var(--gold);font-weight:800;text-decoration:none">087 551 1739</a></p>
+    <a class="ghostlink" href="GateCall-Security-Partner-Proposal.pdf" download style="margin-top:6px">Download the proposal (PDF)</a>
+  </div>
 </main>
 <footer>Gate Call is a service of Redbear Group (Pty) Ltd. Your details are used only to contact you about a Gate Call partnership.</footer>
 <script>
