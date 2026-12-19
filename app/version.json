@@ -1,6 +1,6 @@
 {
-  "latest": "1.9.6",
+  "latest": "1.9.7",
   "minimum": "1.0.0",
   "url": "https://gatecall.camedia.online/app/GateCall.apk",
-  "notes": "Gate signs can now be scanned or tapped."
+  "notes": "Gate signs can now be scanned or tapped. New gate sign designs in Order a gate sign."
 }
