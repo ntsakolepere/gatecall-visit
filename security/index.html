@@ -66,6 +66,9 @@
   .stats b { display:block; color:var(--gold); font-size:22px; }
   .stats span { color:var(--mut); font-size:12.5px; }
   a.cta { display:block; text-align:center; text-decoration:none; font-weight:800; font-size:17px; border-radius:14px; padding:15px; background:var(--gold); color:var(--goldink); }
+.dtype label{display:flex!important;flex-direction:row!important;gap:10px;align-items:flex-start}
+.dtype input{display:inline-block!important;width:20px!important;height:20px;flex:none;margin:2px 0 0!important;padding:0!important}
+.dtype label:has(input:checked){border-color:var(--gold,#e6b96b)!important;background:rgba(230,185,107,.08)}
 </style>
 </head>
 <body>
@@ -155,14 +158,20 @@
 
   <form class="card" id="demo" novalidate>
     <h2 style="margin:0">Claim your area: book a free demo</h2>
-    <p class="small">Leave your details and we will call you to set up a demo at your offices or online.</p>
+    <p class="small">Choose a visit to your offices or an online meeting, and we will call you to confirm a time.</p>
     <label>Company name<input id="company" maxlength="80" autocomplete="organization" placeholder="SafeHome Security"></label>
     <label>Your name and surname<input id="name" maxlength="80" autocomplete="name" placeholder="Thandi Nkosi"></label>
     <label>Cellphone number<input id="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="082 123 4567"></label>
     <label>Email (optional)<input id="email" type="email" inputmode="email" maxlength="120" autocomplete="email"></label>
     <label>Areas you cover<input id="areas" maxlength="80" placeholder="Lenasia, Ennerdale, Eldorado Park"></label>
     <label>Residential clients<select id="size"><option value="">Choose…</option><option>Under 100</option><option>100 to 500</option><option>500 to 2,000</option><option>Over 2,000</option></select></label>
-    <label>Best time for a demo (optional)<input id="when" maxlength="80" placeholder="Weekdays after 2pm"></label>
+    <div class="lbl" style="margin:10px 0 6px;font-weight:600">How would you like your demo?</div>
+    <div class="dtype" style="display:grid;gap:8px;margin-bottom:6px">
+      <label style="display:flex;gap:10px;align-items:flex-start;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;cursor:pointer"><input type="radio" name="dtype" value="Visit at our offices (20 min)" checked style="width:auto;margin-top:3px"><span><b>We visit your offices</b><br><span class="small">A 20-minute live demo on a sign, an estate board and a visitor card.</span></span></label>
+      <label style="display:flex;gap:10px;align-items:flex-start;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;cursor:pointer"><input type="radio" name="dtype" value="Online meeting (30 min)" style="width:auto;margin-top:3px"><span><b>Online meeting</b><br><span class="small">A 30-minute video call: a live demo and the partnership options.</span></span></label>
+    </div>
+    <label id="addrWrap">Office address<input id="addr" maxlength="120" placeholder="12 Main Road, Lenasia"></label>
+    <label>Best day and time (optional)<input id="when" maxlength="80" placeholder="Weekdays after 2pm"></label>
     <p class="err" id="err" hidden></p>
     <button class="btn" type="submit" id="send">Book my demo</button>
   </form>
@@ -188,17 +197,19 @@ $('demo').onsubmit = function (e) {
   if (!company || !name || !okPhone) { err.textContent = 'Please fill in your company, your name and a 10-digit cellphone number.'; err.hidden = false; return; }
   if (email && !/^\S+@\S+\.\S+$/.test(email)) { err.textContent = 'Check the email address.'; err.hidden = false; return; }
   err.hidden = true; $('send').disabled = true; $('send').textContent = 'Sending…';
-  var note = ['Residential clients: ' + ($('size').value || '-'), 'Best time: ' + ($('when').value.trim() || '-')].join(' | ');
+  var dt = (document.querySelector('input[name=dtype]:checked') || {}).value || '-';
+  var note = ['Demo: ' + dt, dt.indexOf('offices') >= 0 ? 'Office: ' + ($('addr').value.trim() || '-') : '', 'Residential clients: ' + ($('size').value || '-'), 'Best time: ' + ($('when').value.trim() || '-')].filter(Boolean).join(' | ');
   fetch(SUPABASE_URL + '/functions/v1/visit', { method:'POST', headers:{ 'Content-Type':'application/json', apikey:SUPABASE_KEY },
     body:JSON.stringify({ action:'lead', from:'security', callerId:callerId(), company:company, name:name, phone:phone, email:email, suburb:$('areas').value.trim(), note:note }) })
   .then(function (r) { return r.json(); })
   .then(function (r) {
     if (!r || !r.ok) throw new Error(r && r.error === 'busy' ? 'We are very busy right now. Please try again in a few minutes.' : 'Something went wrong. Please try again, or call 087 551 1739.');
-    $('demo').outerHTML = '<div class="card" id="demo"><b class="ok">Thank you, ' + esc(name.split(' ')[0]) + '!</b><p>We will call you on ' + esc(phone) + ' soon to set up your Gate Call demo for ' + esc(company) + '.</p></div>';
+    $('demo').outerHTML = '<div class="card" id="demo"><b class="ok">Thank you, ' + esc(name.split(' ')[0]) + '!</b><p>We will call you on ' + esc(phone) + ' soon to confirm your ' + (dt.indexOf('Online') === 0 ? 'online meeting' : 'demo at your offices') + ' for ' + esc(company) + '.</p></div>';
   })
   .catch(function (x) { err.textContent = x.message === 'Failed to fetch' ? 'No connection. Check your internet and try again.' : x.message; err.hidden = false; $('send').disabled = false; $('send').textContent = 'Book my demo'; });
 };
 }
+document.querySelectorAll('input[name=dtype]').forEach(function (r) { r.onchange = function () { $('addrWrap').hidden = !document.querySelector('input[name=dtype][value^=Visit]').checked; }; });
 </script>
 </body>
 </html>
