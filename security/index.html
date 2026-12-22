@@ -109,7 +109,7 @@
   <section id="video" class="card">
     <h2 style="margin:0">See it in 90 seconds</h2>
     <video id="vid" controls playsinline preload="none" poster="poster.jpg" hidden>
-      <source src="gatecall-security.mp4?v=3" type="video/mp4">
+      <source src="gatecall-security.mp4?v=4" type="video/mp4">
     </video>
     <div class="vidwait" id="vidwait">The video is loading. Book a demo below and we will show you live.</div>
   </section>
@@ -229,7 +229,7 @@ var SUPABASE_KEY = 'sb_publishable_KdYI50_eGRfM2AUhcA5CfA_bBrOB_B7';   // public
 var $ = function (id) { return document.getElementById(id); };
 var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); };
 // Show the video once it exists (until then the "coming soon" box stays).
-fetch('gatecall-security.mp4?v=3', { method:'HEAD' }).then(function (r) { if (r.ok) { $('vid').hidden = false; $('vidwait').hidden = true; } }).catch(function () {});
+fetch('gatecall-security.mp4?v=4', { method:'HEAD' }).then(function (r) { if (r.ok) { $('vid').hidden = false; $('vidwait').hidden = true; } }).catch(function () {});
 function callerId() {
   try { var k = localStorage.getItem('gc_caller'); if (!k) { k = 'web' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('gc_caller', k); } return k; }
   catch (e) { return 'web' + Math.random().toString(36).slice(2) + Date.now().toString(36); }
