@@ -82,6 +82,7 @@ var T = {
     leave:'Leave a message', close:'Close', msgTitle:'Leave a message', name:'Your name', reason:'Why are you here? (optional)', phone:'Your cellphone number, so they can call you back (optional)',
     photo:'Add a photo of yourself? It helps them know who you are (optional)', send:'Send message', sent:'Sent. They will get back to you.', needName:'Please type your name.',
     salesText:'Want Gate Call for your home?', salesBody:'Visitors can reach you from your gate without ever seeing your number.', salesBtn:'Order here', soon:'Ordering opens soon.', back:'Back',
+    pickTitle:'Which house are you visiting?', pickSearch:'Type the house number or street', pickNone:'No house found. Check the number, or ask the guard.', pickEmpty:'No homes here are on Gate Call yet. Please ask the guard.', pickOther:'Other house',
     notSet:'This gate sign is not set up yet', notSetBody:'The owner has not switched it on yet. Please knock or try again later.', recNow:'This call is now being recorded.',
     oops:'Something went wrong. Check your internet and try again.', again:'Try again',
     privacy:'We keep a random device identifier, your IP address and browser type to prevent abuse. If you leave a message we share your name, reason and any number or photo you add with the household you are visiting.' },
@@ -96,6 +97,7 @@ var T = {
     leave:'Shiya umlayezo', close:'Vala', msgTitle:'Shiya umlayezo', name:'Igama lakho', reason:'Ulapha ngani? (akuphoqelekile)', phone:'Inombolo yakho yeselula, ukuze bakushayele (akuphoqelekile)',
     photo:'Faka isithombe sakho? Sibasiza bazi ukuthi ungubani (akuphoqelekile)', send:'Thumela umlayezo', sent:'Kuthunyelwe. Bazokuphendula.', needName:'Sicela ubhale igama lakho.',
     salesText:'Ufuna i-Gate Call ekhaya lakho?', salesBody:'Izivakashi zingakufinyelela zisesangweni zingayiboni inombolo yakho.', salesBtn:'Oda lapha', soon:'Ukuoda kuzovulwa maduze.', back:'Emuva',
+    pickTitle:'Uvakashela iyiphi indlu?', pickSearch:'Bhala inombolo yendlu noma umgwaqo', pickNone:'Ayitholakalanga indlu. Hlola inombolo, noma ubuze unogada.', pickEmpty:'Azikho izindlu lapha ezisebenzisa i-Gate Call okwamanje. Sicela ubuze unogada.', pickOther:'Enye indlu',
     notSet:'Le pleyiti ayikasethwa', notSetBody:'Umnikazi akakayivuli. Sicela ungqongqoze noma uzame futhi kamuva.', recNow:'Lolu cingo seluyaqoshwa.',
     oops:'Kukhona okungahambanga kahle. Hlola i-inthanethi bese uzama futhi.', again:'Zama futhi',
     privacy:'Sigcina inombolo yedivayisi engahleliwe, ikheli lakho le-IP nohlobo lwesiphequluli ukuvimbela ukuhlukumeza. Uma ushiya umlayezo, sabelana ngegama lakho, isizathu nanoma iyiphi inombolo noma isithombe osifakayo nomndeni owuvakashele.' },
@@ -110,6 +112,7 @@ var T = {
     leave:'Los ’n boodskap', close:'Maak toe', msgTitle:'Los ’n boodskap', name:'Jou naam', reason:'Hoekom is jy hier? (opsioneel)', phone:'Jou selfoonnommer, sodat hulle jou kan terugbel (opsioneel)',
     photo:'Voeg ’n foto van jouself by? Dit help hulle om te weet wie jy is (opsioneel)', send:'Stuur boodskap', sent:'Gestuur. Hulle sal na jou terugkom.', needName:'Tik asseblief jou naam.',
     salesText:'Wil jy Gate Call vir jou huis hê?', salesBody:'Besoekers kan jou by jou hek bereik sonder om ooit jou nommer te sien.', salesBtn:'Bestel hier', soon:'Bestellings open binnekort.', back:'Terug',
+    pickTitle:'Watter huis besoek jy?', pickSearch:'Tik die huisnommer of straat', pickNone:'Geen huis gevind nie. Kyk die nommer, of vra die wag.', pickEmpty:'Geen huise hier gebruik nog Gate Call nie. Vra asseblief die wag.', pickOther:'Ander huis',
     notSet:'Hierdie plaat is nog nie opgestel nie', notSetBody:'Die eienaar het dit nog nie aangeskakel nie. Klop asseblief of probeer later weer.', recNow:'Hierdie oproep word nou opgeneem.',
     oops:'Iets het verkeerd geloop. Kyk na jou internet en probeer weer.', again:'Probeer weer',
     privacy:'Ons hou ’n ewekansige toestel-ID, jou IP-adres en blaaiertipe om misbruik te voorkom. As jy ’n boodskap los, deel ons jou naam, rede en enige nommer of foto wat jy byvoeg met die huishouding wat jy besoek.' },
@@ -124,6 +127,7 @@ var T = {
     leave:'Siya rungula', close:'Pfala', msgTitle:'Siya rungula', name:'Vito ra wena', reason:'U le ka yini laha? (a swi bohi)', phone:'Nomboro ya wena ya selfoni, leswaku va ku ringela (a swi bohi)',
     photo:'Engetela xifaniso xa wena? Xi va pfuna ku tiva leswaku u mani (a swi bohi)', send:'Rhumela rungula', sent:'Ri rhumeriwile. Va ta ku hlamula.', needName:'Hi kombela u tsala vito ra wena.',
     salesText:'U lava Gate Call ekaya ra wena?', salesBody:'Vaendzi va nga ku kuma va ri egedeni handle ko vona nomboro ya wena.', salesBtn:'Oda laha', soon:'Ku oda ku ta pfuleka ku nga ri khale.', back:'Endzhaku',
+    pickTitle:'U endzela yindlu yihi?', pickSearch:'Tsala nomboro ya yindlu kumbe xitarata', pickNone:'A ku kumekanga yindlu. Kambela nomboro, kumbe u vutisa nogada.', pickEmpty:'A ku na tindlu laha leti tirhisaka Gate Call sweswi. Hi kombela u vutisa nogada.', pickOther:'Yindlu yin\'wana',
     notSet:'Pleyiti leyi a yi si lulamisiwa', notSetBody:'N’wini wa yona a nga si yi pfula. Hi kombela u gongondza kumbe u ringeta endzhaku.', recNow:'Riqingho leri ri rhekhodiwa sweswi.',
     oops:'Ku na xihoxo. Kambela inthanete u tlhela u ringeta.', again:'Ringeta nakambe',
     privacy:'Hi hlayisa nomboro ya xitirhisiwa leyi nga hlawuriwangiki, adirese ya wena ya IP na muxaka wa bulawuzara ku sivela ku tirhisiwa hi ndlela yo biha. Loko u siya rungula, hi avelana vito ra wena, xivangelo na nomboro kumbe xifaniso lexi u xi engetelaka na ndyangu lowu u wu endzelaka.' },
@@ -138,6 +142,7 @@ var T = {
     leave:'Siya molaetsa', close:'Kwala', msgTitle:'Siya molaetsa', name:'Lebitso la hao', reason:'O tlile ka eng? (ha ho qobellwe)', phone:'Nomoro ya hao ya selefounu, hore ba o letsetse (ha ho qobellwe)',
     photo:'Kenya setshwantsho sa hao? Se ba thusa ho tseba hore o mang (ha ho qobellwe)', send:'Romela molaetsa', sent:'E rometswe. Ba tla o araba.', needName:'Ka kopo ngola lebitso la hao.',
     salesText:'O batla Gate Call lapeng la hao?', salesBody:'Baeti ba ka o fihlella ba le hekeng ntle le ho bona nomoro ya hao.', salesBtn:'Odara mona', soon:'Ho odara ho tla bulwa haufinyane.', back:'Morao',
+    pickTitle:'O etela ntlo efe?', pickSearch:'Ngola nomoro ya ntlo kapa seterata', pickNone:'Ha ho ntlo e fumanweng. Hlahloba nomoro, kapa o botse molebedi.', pickEmpty:'Ha ho matlo mona a sebedisang Gate Call hajwale. Ka kopo botsa molebedi.', pickOther:'Ntlo e nngwe',
     notSet:'Poleiti ena ha e so lokiswe', notSetBody:'Mong’a yona ha a so e bule. Ka kopo kokota kapa o leke hape hamorao.', recNow:'Mohala ona o a rekotwa jwale.',
     oops:'Ho na le se sa tsamaeang hantle. Hlahloba inthanete mme o leke hape.', again:'Leka hape',
     privacy:'Re boloka nomoro e sa reriwang ya sesebediswa, aterese ya hao ya IP le mofuta wa sebatli ho thibela tshebediso e mpe. Ha o siya molaetsa, re arolelana lebitso la hao, lebaka le nomoro kapa setshwantsho seo o se kenyang le lelapa leo o le etetseng.' }
@@ -146,6 +151,7 @@ var T = {
 /* ================= STATE ================= */
 var qs = new URLSearchParams(location.search);
 var PLATE = (qs.get('id') || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+var FROMCM = /^CM[A-Z0-9]{4,12}$/.test((qs.get('cm') || '').toUpperCase()) ? qs.get('cm').toUpperCase() : '';   // came from a community gate's house list
 var L = pickLang();
 function pickLang() {
   try { var s = localStorage.getItem('gc_lang'); if (s && T[s]) return s; } catch (e) {}
@@ -177,7 +183,7 @@ function langPicker() {
 function el(html, s) {
   if (s) screen = s;
   document.documentElement.lang = L === 'st' ? 'st' : L;
-  app.innerHTML = '<div class="top"><div class="brand">Gate Call</div>' + langPicker() + '</div>' + html;
+  app.innerHTML = '<div class="top"><div class="brand">Gate Call</div>' + langPicker() + '</div>' + (FROMCM && s !== community ? '<p style="margin:0 0 8px"><a href="?id=' + FROMCM + '" style="color:var(--gold)">← ' + esc(t('pickOther')) + '</a></p>' : '') + html;
   document.getElementById('foot').innerHTML = esc(t('privacy')) + (PLATE ? ' <a href="home/?plate=' + encodeURIComponent(PLATE) + '" style="color:var(--gold)">' + esc(t('ownSign')) + '</a>' : '');
   document.getElementById('lang').onchange = function (e) { L = e.target.value; try { localStorage.setItem('gc_lang', L); } catch (x) {} redraw(); };
   var h = app.querySelector('h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
@@ -534,9 +540,32 @@ if (!PLATE) home();
 else api('open').then(function (r) {
   if (r.lk) warmCall(r.lk);
   if (r.state === 'notset') return el('<h1>' + t('notSet') + '</h1><p>' + t('notSetBody') + '</p>', home);
+  if (r.state === 'community') { CM = r; return community(); }
   if (r.state === 'blocked') return unavailable(false);
   home();
 }).catch(home);
+
+/* A gated community's gate: pick the house, then carry on as if that house's own sign was scanned. */
+var CM = null;
+function community() {
+  stop();
+  var hs = CM.houses || [];
+  el('<h1>' + esc(CM.name) + '</h1>' + (CM.gate ? '<p style="margin-top:-6px">' + esc(CM.gate) + '</p>' : '') +
+     '<p><b>' + t('pickTitle') + '</b></p>' +
+     (hs.length > 8 ? '<input id="pq" type="search" inputmode="search" autocomplete="off" placeholder="' + esc(t('pickSearch')) + '" style="width:100%;font-size:18px;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:inherit;margin-bottom:12px">' : '') +
+     '<div id="plist"></div>', community);
+  function draw(q) {
+    q = String(q || '').toLowerCase().trim();
+    var m = hs.filter(function (h) { return !q || h.label.toLowerCase().indexOf(q) >= 0; });
+    $('plist').innerHTML = !hs.length ? '<p>' + t('pickEmpty') + '</p>' : !m.length ? '<p>' + t('pickNone') + '</p>' :
+      m.slice(0, 200).map(function (h) { return '<button class="pick" data-id="' + esc(h.id) + '" style="display:block;width:100%;text-align:left;margin:0 0 10px;font-size:18px">🏠 ' + esc(h.label) + '</button>'; }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('.pick'), function (b) {
+      b.onclick = function () { location.href = '?id=' + encodeURIComponent(b.getAttribute('data-id')) + '&cm=' + encodeURIComponent(PLATE); };
+    });
+  }
+  draw('');
+  if ($('pq')) $('pq').oninput = function (e) { draw(e.target.value); };
+}
 </script>
 </body>
 </html>
