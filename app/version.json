@@ -1,6 +1,6 @@
 {
-  "latest": "1.9.8",
+  "latest": "1.9.9",
   "minimum": "1.0.0",
   "url": "https://gatecall.camedia.online/app/GateCall.apk",
-  "notes": "Smoother setup: no more confusing 'not registered' messages."
+  "notes": "Estates: reply to entry code requests from visitors at the estate gate."
 }
