@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Gate Call · Guard</title>
+<link rel="manifest" href="data:application/json,%7B%22name%22%3A%22Gate%20Call%20Guard%22%2C%22display%22%3A%22standalone%22%7D">
+<style>
+  :root { --bg:#0f2420; --card:#173630; --line:#24493f; --ink:#eef3ee; --mut:#9bb0a8; --gold:#e7b96a; --goldink:#1b1405; --red:#e5645b; --green:#5cc08a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  main { max-width:520px; margin:0 auto; padding:18px 16px 40px; }
+  .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .brand { color:var(--gold); font-weight:800; font-size:20px; }
+  h1 { font-size:26px; margin:6px 0 4px; }
+  p { margin:6px 0; }
+  .mut { color:var(--mut); }
+  .small { font-size:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin:12px 0; }
+  input { width:100%; font-size:30px; letter-spacing:6px; text-align:center; padding:14px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.06); color:inherit; }
+  button { width:100%; font-size:18px; font-weight:700; padding:15px; border-radius:12px; border:0; background:var(--gold); color:var(--goldink); margin-top:10px; cursor:pointer; }
+  button.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+  button:disabled { opacity:.6; }
+  .ok { border-color:var(--green); }
+  .bad { border-color:var(--red); }
+  .big { font-size:24px; font-weight:800; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td, th { text-align:left; padding:8px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; padding:2px 8px; border-radius:99px; background:var(--line); }
+</style>
+</head>
+<body>
+<main id="app"><p class="mut">Loading…</p></main>
+<script>
+var SUPABASE_URL = 'https://jcksphuqrrwitmmmgzov.supabase.co';
+var SUPABASE_KEY = 'sb_publishable_KdYI50_eGRfM2AUhcA5CfA_bBrOB_B7';   // public key: safe to show
+var qs = new URLSearchParams(location.search);
+var CM = (qs.get('cm') || '').toUpperCase();
+var PIN = '', ESTATE = '';
+var app = document.getElementById('app');
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function cid() { try { var k = localStorage.getItem('gc_guard_id'); if (!k) { k = 'guard' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('gc_guard_id', k); } return k; } catch (e) { return 'guard' + Date.now().toString(36) + 'x0000'; } }
+function api(action, body) {
+  body = body || {}; body.action = action; body.callerId = cid(); body.cm = CM; body.pin = PIN;
+  return fetch(SUPABASE_URL + '/functions/v1/visit', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+}
+function time(iso) { return iso ? new Date(iso).toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit' }) : ''; }
+function head() { return '<div class="top"><div class="brand">Gate Call · Guard</div>' + (ESTATE ? '<span class="small mut">' + esc(ESTATE) + '</span>' : '') + '</div>'; }
+
+function login(msg) {
+  if (!/^CM[A-Z0-9]{4,12}$/.test(CM)) { app.innerHTML = head() + '<h1>Guard page</h1><p>This link is missing the estate code. Ask Gate Call for your estate’s guard link.</p>'; return; }
+  app.innerHTML = head() + '<h1>Guard sign-in</h1><p class="mut">Enter the estate’s guard PIN.</p>' +
+    '<div class="card"><input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><p id="err" class="small" style="color:var(--red)">' + esc(msg || '') + '</p><button id="go">Sign in</button></div>';
+  $('pin').focus();
+  $('go').onclick = function () {
+    PIN = $('pin').value.trim(); $('go').disabled = true;
+    api('guard-login').then(function (r) {
+      if (r.ok) { ESTATE = r.estate; try { sessionStorage.setItem('gc_guard_pin_' + CM, PIN); } catch (e) {} return check(); }
+      PIN = ''; login(r.error === 'locked' ? 'Too many wrong PINs. Wait 15 minutes.' : 'Wrong PIN.');
+    }).catch(function () { $('go').disabled = false; $('err').textContent = 'No connection. Try again.'; });
+  };
+  $('pin').onkeydown = function (e) { if (e.key === 'Enter') $('go').click(); };
+}
+
+function check(result) {
+  app.innerHTML = head() + '<h1>Check an entry code</h1><p class="mut">The visitor shows you the code on their phone.</p>' +
+    '<div class="card"><input id="code" inputmode="numeric" maxlength="20" autocomplete="off" placeholder="12345"><button id="chk">Check code</button></div>' +
+    '<div id="res">' + (result || '') + '</div>' +
+    '<button class="ghost" id="today">Today’s approved visitors</button>';
+  $('code').focus();
+  $('code').onkeydown = function (e) { if (e.key === 'Enter') $('chk').click(); };
+  $('chk').onclick = function () {
+    var code = $('code').value.replace(/\s/g, ''); if (!code) return;
+    $('chk').disabled = true;
+    api('guard-check', { code: code }).then(function (r) {
+      if (r.error === 'pin') return login('Please sign in again.');
+      if (!r.found) return check('<div class="card bad"><p class="big" style="color:var(--red)">✗ Not valid</p><p>No approved Gate Call code “' + esc(code) + '” for today. Ask the visitor to request again, or call the house.</p></div>');
+      var e = r.entry;
+      check('<div class="card ok"><p class="big" style="color:var(--green)">✓ Approved</p>' +
+        '<p><b>House:</b> ' + esc(e.house) + '</p><p><b>Visitor:</b> ' + esc(e.name) + (e.reason ? ' · ' + esc(e.reason) : '') + '</p>' +
+        (e.car ? '<p><b>Car:</b> ' + esc(e.car) + '</p>' : '') + '<p class="small mut">Approved at ' + time(e.at) + ' · valid until midnight</p>' +
+        (e.used ? '<p style="color:var(--gold)"><b>Already let in at ' + time(e.used) + '.</b></p>' : '<button id="use" data-id="' + esc(e.id) + '">Let in (mark as used)</button>') + '</div>');
+      var u = $('use'); if (u) u.onclick = function () { u.disabled = true; api('guard-use', { id: u.getAttribute('data-id') }).then(function () { u.textContent = '✓ Marked as let in'; }); };
+    }).catch(function () { $('chk').disabled = false; });
+  };
+  $('today').onclick = today;
+}
+
+function today() {
+  app.innerHTML = head() + '<h1>Approved today</h1><div id="list" class="card"><p class="mut">Loading…</p></div><button class="ghost" id="back">← Check a code</button>';
+  $('back').onclick = function () { check(); };
+  api('guard-today').then(function (r) {
+    if (r.error === 'pin') return login('Please sign in again.');
+    var l = r.list || [];
+    $('list').innerHTML = l.length ? '<table><tr><th>Time</th><th>House</th><th>Visitor</th><th>Code</th></tr>' + l.map(function (e) {
+      return '<tr><td>' + time(e.at) + '</td><td>' + esc(e.house) + '</td><td>' + esc(e.name) + (e.car ? '<br><span class="mut">' + esc(e.car) + '</span>' : '') + '</td><td><b>' + esc(e.code) + '</b><br><span class="tag">' + (e.source === 'estate' ? 'Estate code' : 'Gate Call') + '</span>' + (e.used ? '<br><span class="small mut">in ' + time(e.used) + '</span>' : '') + '</td></tr>';
+    }).join('') + '</table>' : '<p class="mut">No approved visitors yet today.</p>';
+  });
+}
+
+try { PIN = sessionStorage.getItem('gc_guard_pin_' + CM) || ''; } catch (e) {}
+if (PIN) api('guard-login').then(function (r) { if (r.ok) { ESTATE = r.estate; check(); } else { PIN = ''; login(); } }).catch(function () { login(); });
+else login();
+</script>
+</body>
+</html>
