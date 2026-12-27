@@ -234,3 +234,4 @@ footer.site .logo { margin-bottom:14px; }
 .nav > a.btn:hover { background:#f0c77f; }
 .badge.b2 { top:-18px; right:-14px; }
 @media (max-width:600px) { .badge.b2 { right:0; } }
+.ticks.col { flex-direction:column; gap:12px; font-weight:500; font-size:17px; }
