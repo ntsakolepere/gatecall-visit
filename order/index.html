@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f2420">
-<title>Order Gate Call: R149 today, installed in 48 hours</title>
+<title>Order Gate Call: R100 once-off, installed in 48 hours</title>
 <meta property="og:title" content="Gate Call: answer your gate from anywhere">
-<meta property="og:description" content="Visitors scan or tap the sign on your gate and your phone rings. R149 today, then R49 a month. Installed within 48 hours.">
+<meta property="og:description" content="Visitors scan or tap the sign on your gate and your phone rings. R100 once-off with R10 call credit. No monthly fee. Installed within 48 hours.">
 <meta property="og:image" content="https://gatecall.camedia.online/assets/img/fb-share.jpg">
 <meta name="description" content="A gate sign with a QR code and tap-to-call. Visitors scan it or tap their phone on it and call your phone, wherever you are, without seeing your number.">
 <style>
@@ -78,7 +78,7 @@ var DESIGNS = {
   officepark: ['6 companies, steel','4 companies, black','8 companies, brass','6 companies in one line, steel','5 companies, black'],
   school: ['Sunrise Primary School','Ithemba High School','Greenfields Academy','Acacia Ridge Secondary','Little Stars Pre-School']
 };
-var info = { home:100, business:0, complex:0, officepark:0, school:0, install:0, monthly:{ home:49, business:99, complex:49, officepark:67, school:99 }, trialDays:0, firstMonth:true, installHours:48 };
+var info = { home:100, business:0, complex:0, officepark:0, school:0, install:0, monthly:{ home:49, business:99, complex:49, officepark:67, school:99 }, trialDays:0, firstMonth:false, installHours:48, credit:true, startCredit:10 };
 var o = { kind:'home', design:0, units:4, companies:'', name:'', address:'', suburb:'', phone:'', email:'', message:'', install:true, who:'', gates:1 };
 try { var saved = JSON.parse(sessionStorage.getItem('gc_order') || 'null'); if (saved) o = Object.assign(o, saved); } catch (e) {}
 function keep() { try { sessionStorage.setItem('gc_order', JSON.stringify(o)); } catch (e) {} }
@@ -126,7 +126,7 @@ function start() {
       'Talk to them, or they leave a message. They never see your number. No wiring, no electricity, works in load shedding.</p></div>' +
     '<div class="card"><b>What it is for</b><ul>' +
       '<li>Homes, businesses and schools</li><li>Complexes, townhouses, flats and office parks (a code for every unit or company)</li></ul>' +
-      '<span class="price">From ' + R(info.monthly.home || 49) + ' a month' + (info.trialDays ? ', first ' + info.trialDays + ' days free' : '') + '</span></div>' +
+      '<span class="price">' + (info.credit ? R(info.home || 100) + ' once-off + R' + (info.startCredit || 10) + ' call credit' : 'From ' + R(info.monthly.home || 49) + ' a month' + (info.trialDays ? ', first ' + info.trialDays + ' days free' : '')) + '</span></div>' +
     '<form class="card" id="lead" novalidate><b>Order: we call you back</b><p class="small">Leave your details and we will call you to arrange a visit.</p>' +
       '<label>Your name<input id="lname" maxlength="80" autocomplete="name" placeholder="Thandi Nkosi"></label>' +
       '<label>Cellphone number<input id="lphone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="082 123 4567"></label>' +
@@ -162,13 +162,16 @@ function shop() {
     '<p style="text-align:center"><a href="/video/" style="color:var(--gold);font-weight:800">▶ Watch the 90-second video</a></p>' +
     '<div class="card" style="border:2px solid var(--gold)"><b>Home price</b>' +
       '<div class="row"><span>Gate sign (yours to keep)</span><b>' + R(hp) + ' once-off</b></div>' +
-      '<div class="row"><span>First month of Gate Call</span><b>' + R(hm) + '</b></div>' +
+      (info.credit ? '<div class="row"><span>Call credit included</span><b>R' + (info.startCredit || 10) + '</b></div>' +
+        '<div class="row" style="border-top:1px solid rgba(255,255,255,.15);padding-top:8px;margin-top:6px"><span><b>You pay today</b></span><b class="price" style="font-size:1.3em">' + R(hp) + '</b></div>' +
+        '<p class="small">No monthly fee. Top up your call credit in the app when you need to. <b>Installed at your gate within ' + (info.installHours || 48) + ' hours.</b> Extra gate signs for the same property are free.</p></div>'
+      : '<div class="row"><span>First month of Gate Call</span><b>' + R(hm) + '</b></div>' +
       '<div class="row" style="border-top:1px solid rgba(255,255,255,.15);padding-top:8px;margin-top:6px"><span><b>You pay today</b></span><b class="price" style="font-size:1.3em">' + R(hp + (info.firstMonth ? hm : 0)) + '</b></div>' +
-      '<p class="small">Then ' + R(hm) + ' a month (less than R2 a day). Cancel any time. <b>Installed at your gate within ' + (info.installHours || 48) + ' hours.</b> Extra gate signs for the same property are free.</p></div>' +
+      '<p class="small">Then ' + R(hm) + ' a month (less than R2 a day). Cancel any time. <b>Installed at your gate within ' + (info.installHours || 48) + ' hours.</b> Extra gate signs for the same property are free.</p></div>') +
     '<h2>Choose your sign</h2>' +
     Object.keys(KINDS).map(function (k) { var x = KINDS[k];
       return '<button class="card pick' + (o.kind === k ? ' on' : '') + '" data-k="' + k + '"><b>' + x.head + '</b><p>' + x.blurb + '</p><ul>' + x.pts.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul>' +
-        '<span class="price">' + (info[k] ? R(info[k]) + (x.perUnit ? ' per ' + x.unit : '') + ' sign + ' : '') + R(info.monthly[k]) + ' per month' + (x.perUnit ? ' per ' + x.unit : '') + (info.trialDays ? ', first ' + info.trialDays + ' days free' : '') + '</span></button>';
+        '<span class="price">' + (info.credit ? (info[k] ? R(info[k]) + (x.perUnit ? ' per ' + x.unit : '') + ' once-off + R' + (info.startCredit || 10) + ' call credit' : 'Ask us for a quote') : (info[k] ? R(info[k]) + (x.perUnit ? ' per ' + x.unit : '') + ' sign + ' : '') + R(info.monthly[k]) + ' per month' + (x.perUnit ? ' per ' + x.unit : '') + (info.trialDays ? ', first ' + info.trialDays + ' days free' : '')) + '</span></button>';
     }).join('') +
     '<p class="small" style="text-align:center">Questions? Call <a href="tel:0875511739" style="color:var(--gold)">087 551 1739</a> or WhatsApp <a href="https://wa.me/27617118380" style="color:var(--gold)">061 711 8380</a> · <a href="?callme=1" style="color:var(--gold)">Rather have us call you</a></p>');
   [].forEach.call(document.querySelectorAll('[data-k]'), function (b) { b.onclick = function () { if (o.kind !== b.dataset.k) o.design = 0; o.kind = b.dataset.k; keep(); designs(); }; });
@@ -237,6 +240,7 @@ function review() {
       (firstMonth() ? '<div class="row"><span>First month of Gate Call</span><b>' + R(firstMonth()) + '</b></div>' +
         '<div class="row" style="border-top:1px solid rgba(255,255,255,.15);padding-top:8px;margin-top:6px"><span><b>You pay today</b></span><b class="price" style="font-size:1.3em">' + R(payToday()) + '</b></div>' +
         '<p class="small">Then ' + R(monthly()) + ' a month from next month, paid by card in the Gate Call app. Cancel any time.</p>'
+      : info.credit ? '<div class="row"><span>Call credit included</span><b>R' + (info.startCredit || 10) + '</b></div><p class="small">No monthly fee. Top up your call credit in the Gate Call app when you need to.</p>'
       : '<div class="row"><span>Gate Call service</span><b>' + R(monthly()) + ' per month</b></div>') +
       (info.trialDays ? '<p class="small">The first ' + info.trialDays + ' days of the service are free. Your monthly subscription starts in the Gate Call app after that. Cancel any time.</p>' : '') +
       (o.install ? '<p class="small"><b>We install it at your gate within ' + (info.installHours || 48) + ' hours</b> of your payment.</p>' : '') + '</div>' +
@@ -261,7 +265,7 @@ function review() {
 function done(orderNo, paid) {
   try { sessionStorage.removeItem('gc_order'); } catch (e) {}
   show('<h1>Thank you!</h1><p class="ok">' + (paid ? 'Payment received. ' : '') + 'Your order' + (orderNo ? ' #' + orderNo : '') + ' is in.</p>' +
-    '<div class="card"><b>What happens next</b><ul><li>We call or WhatsApp you to confirm your sign and a time.</li><li>We ' + (o.install ? 'install it at your gate within ' + (info.installHours || 48) + ' hours' : 'deliver it to you within ' + (info.installHours || 48) + ' hours') + '.</li><li>We help you set up the Gate Call app on your phone and link your sign. Your first month starts then.</li></ul></div>' +
+    '<div class="card"><b>What happens next</b><ul><li>We call or WhatsApp you to confirm your sign and a time.</li><li>We ' + (o.install ? 'install it at your gate within ' + (info.installHours || 48) + ' hours' : 'deliver it to you within ' + (info.installHours || 48) + ' hours') + '.</li><li>We help you set up the Gate Call app on your phone and link your sign. ' + (info.credit ? 'Your R' + (info.startCredit || 10) + ' call credit is added then.' : 'Your first month starts then.') + '</li></ul></div>' +
     '<button class="ghost" id="again">Order another gate sign</button>');
   $('again').onclick = function () { o.name = ''; o.message = ''; shop(); };
 }
@@ -287,7 +291,8 @@ function returned(ref, cancelled) {
 }
 
 rpc('order_info').then(function (r) { if (r && r.monthly) info = r; }).catch(function () {}).then(function () {
-  if (Q.get('sub')) show(Q.get('sub') === 'ok' ? '<h1>Card payments set up</h1><p class="ok">Thank you. Your Gate Call subscription is paid by card from now on.</p><p>It can take a minute to show in the app.</p>' + appButton() : '<h1>Card not set up</h1><p>Nothing was charged. Go back to the Gate Call app to try again.</p>' + appButton('Back to the Gate Call app'));
+  if (Q.get('topup')) show(Q.get('topup') === 'ok' ? '<h1>Call credit added</h1><p class="ok">Thank you. Your top-up is on its way to your Gate Call account.</p><p>It can take a minute to show in the app.</p>' + appButton() : '<h1>Top-up cancelled</h1><p>Nothing was charged. Go back to the Gate Call app to try again.</p>' + appButton('Back to the Gate Call app'));
+  else if (Q.get('sub')) show(Q.get('sub') === 'ok' ? '<h1>Card payments set up</h1><p class="ok">Thank you. Your Gate Call subscription is paid by card from now on.</p><p>It can take a minute to show in the app.</p>' + appButton() : '<h1>Card not set up</h1><p>Nothing was charged. Go back to the Gate Call app to try again.</p>' + appButton('Back to the Gate Call app'));
   else if (Q.get('paid')) returned(Q.get('paid'), false);
   else if (Q.get('cancelled')) returned(Q.get('cancelled'), true);
   else if (Q.get('callme')) start();
